@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Reproduction simplifiée d'une installation dans un terminal</title>
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef4fb"/><stop offset="1" stop-color="#d9e7f7"/></linearGradient>
+    <filter id="s" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#24405f" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#desk)"/>
+  <circle cx="110" cy="610" r="140" fill="#fff" opacity=".35"/>
+  <circle cx="1100" cy="80" r="120" fill="#fff" opacity=".3"/>
+
+  <!-- fenêtre terminal -->
+  <g filter="url(#s)">
+    <rect x="80" y="80" width="1040" height="510" rx="18" fill="#0d1526"/>
+    <rect x="80" y="80" width="1040" height="52" rx="18" fill="#16223a"/>
+    <rect x="80" y="115" width="1040" height="17" fill="#16223a"/>
+    <circle cx="112" cy="106" r="9" fill="#fb7185"/>
+    <circle cx="140" cy="106" r="9" fill="#fbbf24"/>
+    <circle cx="168" cy="106" r="9" fill="#34d399"/>
+    <text x="620" y="112" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#94a3b8">Terminal — installation d'OpenCode</text>
+
+    <!-- lignes de texte -->
+    <g font-family="Consolas,'Courier New',monospace" font-size="25">
+      <text x="120" y="180" fill="#34d399">$</text>
+      <text x="142" y="180" fill="#e2e8f0">npm install -g @opencode/cli</text>
+
+      <text x="120" y="232" fill="#7c8aa5">↳ Préparation du paquet @opencode/cli...</text>
+      <text x="120" y="270" fill="#7c8aa5">↳ Téléchargement de la version pour Windows (x64)...</text>
+
+      <!-- barre de progression -->
+      <rect x="120" y="300" width="780" height="18" rx="9" fill="#1e2c47"/>
+      <rect x="120" y="300" width="640" height="18" rx="9" fill="url(#prog)"/>
+      <text x="930" y="316" fill="#7dd3fc" font-size="20">82 %</text>
+
+      <text x="120" y="372" fill="#6ee7b7">✔ Installation terminée — OpenCode est prêt !</text>
+      <text x="120" y="414" fill="#7c8aa5">Pour démarrer : tapez « opencode » dans votre dossier de projet.</text>
+
+      <text x="120" y="484" fill="#34d399">$</text>
+      <text x="142" y="484" fill="#e2e8f0">opencode</text>
+      <rect x="290" y="466" width="11" height="22" fill="#7dd3fc"/>
+    </g>
+
+    <rect x="120" y="520" width="960" height="2" fill="#1e2c47"/>
+    <text x="120" y="558" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#64748b">Reproduction simplifiée : les messages réels peuvent changer selon ton système.</text>
+  </g>
+
+  <defs>
+    <linearGradient id="prog" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea47a"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "titre": "Donnees validees - l'evaluation par competences",
+  "sources": [
+    {
+      "id": "eduscol_fonctions",
+      "titre": "L'evaluation en classe au service de l'apprentissage des eleves",
+      "editeur": "Eduscol - Ministere de l'Education nationale",
+      "url": "https://eduscol.education.gouv.fr/media/106170/download?attachment="
+    },
+    {
+      "id": "eduscol_socle",
+      "titre": "Evaluer la maitrise du socle commun aux cycles 2, 3 et 4",
+      "editeur": "Eduscol - Ministere de l'Education nationale",
+      "url": "https://eduscol.education.gouv.fr/4761/le-socle-commun-de-connaissances-de-competences-et-de-culture"
+    },
+    {
+      "id": "scriven_1967",
+      "titre": "The Methodology of Evaluation (formation des notions d'evaluation formative et sommative)",
+      "editeur": "Michael Scriven, 1967",
+      "url": "https://fr.wikipedia.org/wiki/Evaluation_formative"
+    },
+    {
+      "id": "bloom_1971",
+      "titre": "Handbook of Formative and Summative Evaluation of Student Learning",
+      "editeur": "Bloom, Hastings & Madaus, 1971",
+      "url": "https://fr.wikipedia.org/wiki/Evaluation_formative"
+    },
+    {
+      "id": "biggs_1996",
+      "titre": "Enhancing teaching through constructive alignment",
+      "editeur": "John Biggs, Higher Education 32, 1996",
+      "url": "https://www.lab4ed.com/post/taxonomie-de-bloom-et-alignement-constructif-de-biggs-le-guide-pratique"
+    }
+  ],
+  "fonctions": [
+    {
+      "id": "diagnostique",
+      "nom": "Diagnostique",
+      "definition": "Fonction de prevention des difficultes : situer les acquis et les preconceptions avant l'enseignement pour adapter la sequence.",
+      "moment": "Avant la sequence",
+      "usage": "Reguler la pedagogie, former des groupes de besoin",
+      "source": "eduscol_fonctions"
+    },
+    {
+      "id": "formative",
+      "nom": "Formative",
+      "definition": "Fonction de regulation des apprentissages : recueillir des informations pendant l'enseignement pour adapter l'action et donner un feedback.",
+      "moment": "Pendant la sequence",
+      "usage": "Feedback, remediations, ajustement des situations d'apprentissage",
+      "source": "eduscol_fonctions"
+    },
+    {
+      "id": "sommative",
+      "nom": "Sommative",
+      "definition": "Fonction de certification / d'attestation : faire un bilan des acquis a un moment donne.",
+      "moment": "En fin de sequence, de cycle",
+      "usage": "Attestation, bilan, orientation de la remediation suivante",
+      "source": "eduscol_fonctions"
+    }
+  ],
+  "echelles": [
+    {
+      "id": "socle_4",
+      "nom": "Echelle a 4 niveaux du socle commun (cycles 2 a 4)",
+      "source": "eduscol_socle",
+      "niveaux": [
+        {"rang": 1, "nom": "Maitrise insuffisante", "couleur": "#ef476f"},
+        {"rang": 2, "nom": "Maitrise fragile", "couleur": "#ffd93d"},
+        {"rang": 3, "nom": "Maitrise satisfaisante", "couleur": "#8ac926"},
+        {"rang": 4, "nom": "Tres bonne maitrise", "couleur": "#29d6ff"}
+      ]
+    },
+    {
+      "id": "lsu_premier_degre",
+      "nom": "Echelle du livret scolaire unique (1er degre)",
+      "source": "eduscol_socle",
+      "niveaux": [
+        {"rang": 1, "nom": "Objectifs non atteints", "couleur": "#ef476f"},
+        {"rang": 2, "nom": "Objectifs partiellement atteints", "couleur": "#ffd93d"},
+        {"rang": 3, "nom": "Objectifs atteints", "couleur": "#8ac926"},
+        {"rang": 4, "nom": "Objectifs depasses", "couleur": "#29d6ff"}
+      ]
+    }
+  ],
+  "principes": [
+    {
+      "id": "alignement",
+      "nom": "Alignement constructif",
+      "definition": "Coherence entre objectifs d'apprentissage, taches d'evaluation et criteres de reussite (Biggs, 1996).",
+      "source": "biggs_1996"
+    },
+    {
+      "id": "feedback",
+      "nom": "Feedback formatif",
+      "definition": "Le retour porte sur la demarche et sur l'ecart entre le produit et l'objectif ; il donne une piste d'action, pas seulement une note.",
+      "source": "eduscol_fonctions"
+    },
+    {
+      "id": "equite",
+      "nom": "Equite et accessibilite",
+      "definition": "On evalue le competence cible, pas des competences etrangeres (langue, lecture) : des amenagements preservent l'exigence.",
+      "source": "eduscol_socle"
+    },
+    {
+      "id": "metacognition",
+      "nom": "Metacognition et auto-evaluation",
+      "definition": "Faire expliciter par l'eleve ses strategies et son niveau de maitrise developpe la competence a apprendre.",
+      "source": "eduscol_socle"
+    },
+    {
+      "id": "observable",
+      "nom": "Indicateur observable",
+      "definition": "Un critere d'evaluation est formulable en comportement ou en produit observable, et non en etat interne non mesurable.",
+      "source": "eduscol_fonctions"
+    }
+  ]
+}

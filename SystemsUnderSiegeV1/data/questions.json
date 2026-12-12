@@ -1,0 +1,1004 @@
+[
+  {
+    "id": "q001",
+    "topic": "data_representation",
+    "objective": "1.1.2(b) Convert between positive denary and positive binary",
+    "type": "mcq",
+    "prompt": "The gate keypad expects denary 13 as an 8-bit binary pattern. Which pattern is correct?",
+    "context": "Use the place values 128, 64, 32, 16, 8, 4, 2 and 1.",
+    "options": [
+      {"id": "A", "text": "00001101", "symbol": "◇"},
+      {"id": "B", "text": "00001011", "symbol": "□"},
+      {"id": "C", "text": "00011001", "symbol": "△"},
+      {"id": "D", "text": "00001110", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "13 = 8 + 4 + 1. Set only those three bits to 1.",
+    "explanation": "13 is 8 + 4 + 1, so the 8, 4 and 1 columns are 1 and the rest are 0: 00001101.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q002",
+    "topic": "data_representation",
+    "objective": "1.1.1 Understand why computers use binary",
+    "type": "input",
+    "prompt": "Type the word that completes this sentence: every form of data must be converted to ______ before a computer can process it.",
+    "context": "Think about the two states used by logic gates and registers.",
+    "answers": ["binary"],
+    "hint": "The number system with only the digits 0 and 1.",
+    "explanation": "Computers process data with logic gates that work with two states, so text, sound and images are all represented in binary.",
+    "xp": 15,
+    "score": 20
+  },
+  {
+    "id": "q003",
+    "topic": "data_representation",
+    "objective": "1.1.2(b) Convert between positive denary and positive hexadecimal",
+    "type": "mcq",
+    "prompt": "Convert denary 254 to hexadecimal.",
+    "context": "Hexadecimal is base 16; the digit for 15 is F.",
+    "options": [
+      {"id": "A", "text": "EF", "symbol": "◇"},
+      {"id": "B", "text": "FE", "symbol": "□"},
+      {"id": "C", "text": "FF", "symbol": "△"},
+      {"id": "D", "text": "254", "symbol": "○"}
+    ],
+    "answer": "B",
+    "hint": "254 divided by 16 gives 15 remainder 14. What are the hex digits for 15 and 14?",
+    "explanation": "254 = 15 x 16 + 14. In hexadecimal, 15 is F and 14 is E, so the answer is FE.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q004",
+    "topic": "data_representation",
+    "objective": "1.1.2(b) Convert between positive hexadecimal and positive binary",
+    "type": "input",
+    "prompt": "Convert hexadecimal A3 to an 8-bit binary pattern. Type only 0s and 1s.",
+    "context": "Each hexadecimal digit is worth four binary bits.",
+    "answers": ["10100011", "0b10100011"],
+    "hint": "A = 10 = 1010 and 3 = 0011. Join the two nibbles.",
+    "explanation": "A3 is A (1010) followed by 3 (0011), giving the 8-bit pattern 10100011.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q005",
+    "topic": "data_representation",
+    "objective": "1.2.3 Understand how an image is represented; effects of resolution and colour depth",
+    "type": "mcq",
+    "prompt": "An image has 1024 x 768 pixels and a colour depth of 8 bits. What is its uncompressed size in KiB? Use 1024 bytes in a KiB.",
+    "context": "File size in bits = number of pixels x colour depth.",
+    "options": [
+      {"id": "A", "text": "768 KiB", "symbol": "◇"},
+      {"id": "B", "text": "1024 KiB", "symbol": "□"},
+      {"id": "C", "text": "6144 KiB", "symbol": "△"},
+      {"id": "D", "text": "96 KiB", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "1024 x 768 = 786432 pixels. Multiply by 8 bits, then divide by 8 to get bytes.",
+    "explanation": "786432 pixels x 8 bits = 6291456 bits = 786432 bytes. 786432 / 1024 = 768 KiB.",
+    "xp": 30,
+    "score": 35
+  },
+  {
+    "id": "q006",
+    "topic": "data_representation",
+    "objective": "1.3.4 Understand lossy and lossless compression",
+    "type": "match",
+    "prompt": "Match each compression method to what it does.",
+    "context": "Both methods reduce file size, but only one can restore every original bit.",
+    "pairs": [
+      {"left": "Lossy compression", "right": "Permanently removes some data to reduce file size"},
+      {"left": "Lossless compression", "right": "Reduces file size without permanently losing data"}
+    ],
+    "hint": "Think about whether the original file can be rebuilt exactly.",
+    "explanation": "Lossy compression permanently removes data, such as lowering colour depth. Lossless compression, such as run length encoding, keeps all the original data.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q007",
+    "topic": "data_transmission",
+    "objective": "2.1.1(b) Describe the structure of a packet",
+    "type": "match",
+    "prompt": "Match each packet part to its purpose.",
+    "context": "A packet has a header, a payload and a trailer.",
+    "pairs": [
+      {"left": "Packet header", "right": "Contains source and destination addresses and the packet number"},
+      {"left": "Payload", "right": "Contains the actual data being sent"},
+      {"left": "Packet trailer", "right": "Contains error-checking information"}
+    ],
+    "hint": "Which part carries the message itself?",
+    "explanation": "The header controls delivery, the payload is the data, and the trailer helps the receiver check that the packet arrived correctly.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q008",
+    "topic": "data_transmission",
+    "objective": "2.1.1(c) Describe the process of packet switching",
+    "type": "mcq",
+    "prompt": "Why can packets arrive at their destination out of order?",
+    "context": "Routers make decisions for each packet.",
+    "options": [
+      {"id": "A", "text": "Each packet may take a different route through the network", "symbol": "◇"},
+      {"id": "B", "text": "Packets are always sent backwards", "symbol": "□"},
+      {"id": "C", "text": "The trailer changes the packet number", "symbol": "△"},
+      {"id": "D", "text": "The payload is encrypted twice", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Think about what a router can choose for an individual packet.",
+    "explanation": "In packet switching, each packet can take a different route. Routers choose routes dynamically, so packets may arrive out of order and are reordered using their packet numbers.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q009",
+    "topic": "data_transmission",
+    "objective": "2.2.2 Describe parity check, checksum and echo check",
+    "type": "mcq",
+    "prompt": "In even parity, the data byte 10011010 has three 1 bits. What parity bit should be added?",
+    "context": "Even parity makes the total number of 1 bits even.",
+    "options": [
+      {"id": "A", "text": "0", "symbol": "◇"},
+      {"id": "B", "text": "1", "symbol": "□"},
+      {"id": "C", "text": "2", "symbol": "△"},
+      {"id": "D", "text": "No parity bit is needed", "symbol": "○"}
+    ],
+    "answer": "B",
+    "hint": "Three is odd. What bit makes the count even?",
+    "explanation": "There are three 1 bits. Adding a parity bit of 1 makes four 1 bits, which is even. Even parity checks that the total count is even.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q010",
+    "topic": "data_transmission",
+    "objective": "2.2.4 Describe how ARQ establishes error-free receipt",
+    "type": "input",
+    "prompt": "Type the three-word name of the process that uses acknowledgements and a timeout to request damaged packets again.",
+    "context": "The abbreviation is ARQ.",
+    "answers": ["automatic repeat query", "automatic repeat request"],
+    "hint": "The first word means the receiver does not ask by hand.",
+    "explanation": "Automatic repeat query uses positive and negative acknowledgements. If no positive acknowledgement arrives before a timeout, the packet is sent again.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q011",
+    "topic": "data_transmission",
+    "objective": "2.3.1 Understand the need for encryption when transmitting data",
+    "type": "mcq",
+    "prompt": "Why is encryption used when data is transmitted over a public network?",
+    "context": "Think about what happens if data is intercepted.",
+    "options": [
+      {"id": "A", "text": "To make the data unreadable to anyone without the key", "symbol": "◇"},
+      {"id": "B", "text": "To make the packet physically smaller", "symbol": "□"},
+      {"id": "C", "text": "To remove the need for a router", "symbol": "△"},
+      {"id": "D", "text": "To change the packet into sound", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Encryption protects the meaning of the data, not the cable.",
+    "explanation": "Encryption converts data into a form that cannot be read without the correct key, so intercepted data does not reveal the original message.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q012",
+    "topic": "data_transmission",
+    "objective": "2.3.2 Understand symmetric and asymmetric encryption",
+    "type": "match",
+    "prompt": "Match each encryption type to its key arrangement.",
+    "context": "One uses a shared key; the other uses a pair of keys.",
+    "pairs": [
+      {"left": "Symmetric encryption", "right": "The same secret key is used to encrypt and decrypt"},
+      {"left": "Asymmetric encryption", "right": "A public key encrypts and a private key decrypts"}
+    ],
+    "hint": "Which type has a public key and a private key?",
+    "explanation": "Symmetric encryption uses one shared key. Asymmetric encryption uses a public key that anyone can use and a private key kept secret by the owner.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q013",
+    "topic": "hardware",
+    "objective": "3.1.2 Understand Von Neumann CPU components; fetch-decode-execute cycle",
+    "type": "match",
+    "prompt": "Match each CPU component to its role during the fetch-decode-execute cycle.",
+    "context": "The control unit coordinates the cycle.",
+    "pairs": [
+      {"left": "Program counter (PC)", "right": "Holds the address of the next instruction"},
+      {"left": "Memory address register (MAR)", "right": "Holds the address being read from or written to"},
+      {"left": "Current instruction register (CIR)", "right": "Holds the instruction while it is decoded"},
+      {"left": "Accumulator (ACC)", "right": "Holds the result of arithmetic or logic operations"}
+    ],
+    "hint": "Which register points to the next instruction?",
+    "explanation": "The PC holds the next instruction address, the MAR holds the address being accessed, the CIR holds the current instruction and the ACC stores results.",
+    "xp": 30,
+    "score": 35
+  },
+  {
+    "id": "q014",
+    "topic": "hardware",
+    "objective": "3.1.3 Explain how cores, cache and clock affect CPU performance",
+    "type": "mcq",
+    "prompt": "Which change is most likely to improve CPU performance?",
+    "context": "Consider how quickly instructions can be processed.",
+    "options": [
+      {"id": "A", "text": "A larger cache and a higher clock speed", "symbol": "◇"},
+      {"id": "B", "text": "A smaller cache and a lower clock speed", "symbol": "□"},
+      {"id": "C", "text": "Removing all cores", "symbol": "△"},
+      {"id": "D", "text": "Using only secondary storage", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Cache reduces waiting for memory; the clock sets the pace.",
+    "explanation": "A larger cache keeps more frequently used data close to the CPU, and a higher clock speed allows more cycles each second. More cores can also improve performance for suitable tasks.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q015",
+    "topic": "hardware",
+    "objective": "3.2.3 Identify suitable sensors for a given context",
+    "type": "mcq",
+    "prompt": "Which sensor should the greenhouse use to switch the water pump on when soil becomes too dry?",
+    "context": "The system must measure water in the soil.",
+    "options": [
+      {"id": "A", "text": "Moisture sensor", "symbol": "◇"},
+      {"id": "B", "text": "Light sensor", "symbol": "□"},
+      {"id": "C", "text": "Accelerometer", "symbol": "△"},
+      {"id": "D", "text": "Gas sensor", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Look for the sensor named after water in a material.",
+    "explanation": "A moisture sensor measures the amount of water in soil. Its reading can be compared with a threshold to control the water pump.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q016",
+    "topic": "hardware",
+    "objective": "3.2.1 Understand input devices and why they are required",
+    "type": "input",
+    "prompt": "Type the name of the input device that converts a printed code made of black and white squares into data.",
+    "context": "The facility uses these codes on its storage crates.",
+    "answers": ["qr code scanner", "2d scanner", "barcode scanner"],
+    "hint": "It might be found on a poster or a product packet.",
+    "explanation": "A QR code scanner or barcode scanner captures a printed pattern and converts it into digital data that the computer can process.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q017",
+    "topic": "hardware",
+    "objective": "3.3.2 Understand secondary storage",
+    "type": "mcq",
+    "prompt": "Which statement describes secondary storage?",
+    "context": "Compare it with primary storage such as RAM.",
+    "options": [
+      {"id": "A", "text": "It is not directly accessed by the CPU and keeps data when power is off", "symbol": "◇"},
+      {"id": "B", "text": "It is directly accessed by the CPU and loses data when power is off", "symbol": "□"},
+      {"id": "C", "text": "It only exists inside the processor", "symbol": "△"},
+      {"id": "D", "text": "It is used only for temporary instruction decoding", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Think about long-term storage such as an SSD.",
+    "explanation": "Secondary storage is not directly accessed by the CPU. It provides more permanent storage, for example on an SSD, HDD or optical disc.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q018",
+    "topic": "hardware",
+    "objective": "3.3.4 Describe virtual memory",
+    "type": "input",
+    "prompt": "Type the name of the storage area that holds pages of data moved out of RAM when memory is full.",
+    "context": "The operating system swaps pages between this area and RAM.",
+    "answers": ["virtual memory"],
+    "hint": "It sounds like memory, but it is created using secondary storage.",
+    "explanation": "Virtual memory is created using part of secondary storage. Pages of data are moved between RAM and virtual memory when needed, which prevents programs from running out of RAM.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q019",
+    "topic": "software",
+    "objective": "4.1.1 Distinguish system software and application software",
+    "type": "match",
+    "prompt": "Match each software type to an example.",
+    "context": "One type serves the computer; the other serves the user.",
+    "pairs": [
+      {"left": "System software", "right": "Operating system and utility software"},
+      {"left": "Application software", "right": "Web browser and word processor"}
+    ],
+    "hint": "Which type manages the computer itself?",
+    "explanation": "System software provides services the computer needs, including the operating system. Application software provides services the user needs, such as a browser.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q020",
+    "topic": "software",
+    "objective": "4.1.2 Describe the role and basic functions of an operating system",
+    "type": "mcq",
+    "prompt": "Which list contains only operating system functions?",
+    "context": "Think about managing the computer's resources.",
+    "options": [
+      {"id": "A", "text": "Managing files, memory, peripherals and user accounts", "symbol": "◇"},
+      {"id": "B", "text": "Writing an essay, editing a video and playing music", "symbol": "□"},
+      {"id": "C", "text": "Compiling one program into one executable file", "symbol": "△"},
+      {"id": "D", "text": "Designing a logo and sending an email", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Look for the option about managing resources.",
+    "explanation": "An operating system manages files, memory, peripherals and drivers, multitasking, security and user accounts, and provides an interface and a platform for applications.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q021",
+    "topic": "software",
+    "objective": "4.1.4 Describe the role and operation of interrupts",
+    "type": "mcq",
+    "prompt": "A key is pressed while a program is running. What usually happens next?",
+    "context": "The operating system handles hardware events.",
+    "options": [
+      {"id": "A", "text": "An interrupt is generated and an interrupt service routine is run", "symbol": "◇"},
+      {"id": "B", "text": "The computer immediately shuts down", "symbol": "□"},
+      {"id": "C", "text": "The keyboard becomes secondary storage", "symbol": "△"},
+      {"id": "D", "text": "The program is deleted from memory", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "The operating system pauses the current work to deal with the event.",
+    "explanation": "Pressing a key generates a hardware interrupt. The operating system runs the interrupt service routine, deals with the event, then resumes the interrupted program.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q022",
+    "topic": "software",
+    "objective": "4.1.4 Understand software interrupts",
+    "type": "input",
+    "prompt": "Type the arithmetic operation that causes a software interrupt because division by zero is not allowed.",
+    "context": "The system cannot produce a valid result.",
+    "answers": ["division by zero", "divide by zero"],
+    "hint": "It involves the number zero.",
+    "explanation": "Division by zero is a software interrupt because no valid numeric result can be produced, so the operating system must handle the error.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q023",
+    "topic": "software",
+    "objective": "4.2.3 Describe the operation of a compiler and an interpreter",
+    "type": "match",
+    "prompt": "Match each translator to how it handles a high-level program.",
+    "context": "One translates everything first; the other translates while running.",
+    "pairs": [
+      {"left": "Compiler", "right": "Translates the whole program before execution and produces an executable"},
+      {"left": "Interpreter", "right": "Translates and executes the program line by line"}
+    ],
+    "hint": "Which one stops at the first error it meets?",
+    "explanation": "A compiler translates all the code at once and reports errors for the whole program. An interpreter translates line by line and stops when it finds an error.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q024",
+    "topic": "software",
+    "objective": "4.2.5 Explain the role of an IDE and its common functions",
+    "type": "mcq",
+    "prompt": "Which feature of an IDE helps a programmer find and correct mistakes in code?",
+    "context": "IDE stands for integrated development environment.",
+    "options": [
+      {"id": "A", "text": "Error diagnostics", "symbol": "◇"},
+      {"id": "B", "text": "Cloud storage", "symbol": "□"},
+      {"id": "C", "text": "Packet switching", "symbol": "△"},
+      {"id": "D", "text": "Virtual memory", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Look for the tool that reports problems in the program.",
+    "explanation": "An IDE often includes a code editor, run-time environment, translators, error diagnostics, auto-completion, auto-correction and pretty-printing.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q025",
+    "topic": "internet_uses",
+    "objective": "5.1.1 Understand the difference between the internet and the world wide web",
+    "type": "input",
+    "prompt": "Type the two-word name for the global network of connected devices that the world wide web runs on.",
+    "context": "The web is a service; this is the infrastructure.",
+    "answers": ["the internet", "internet"],
+    "hint": "It begins with 'inter'.",
+    "explanation": "The internet is the global infrastructure of connected networks. The world wide web is the collection of web pages accessed using that infrastructure.",
+    "xp": 15,
+    "score": 20
+  },
+  {
+    "id": "q026",
+    "topic": "internet_uses",
+    "objective": "5.1.5 Describe how web pages are located, retrieved and displayed",
+    "type": "match",
+    "prompt": "Match each part of web retrieval to its job.",
+    "context": "A browser turns a domain name into an IP address before requesting a page.",
+    "pairs": [
+      {"left": "DNS", "right": "Converts a domain name into an IP address"},
+      {"left": "Web server", "right": "Sends the requested web page back to the browser"},
+      {"left": "HTML", "right": "Describes the structure and content of the web page"}
+    ],
+    "hint": "Which one works like the internet's address book?",
+    "explanation": "DNS finds the IP address, the web server stores and sends the page, and the browser renders the HTML so the user can see the page.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q027",
+    "topic": "internet_uses",
+    "objective": "5.1.6 Explain what cookies are and how they are used",
+    "type": "mcq",
+    "prompt": "What is a session cookie most likely used for?",
+    "context": "It expires when the browser session ends.",
+    "options": [
+      {"id": "A", "text": "Keeping a user signed in during one visit", "symbol": "◇"},
+      {"id": "B", "text": "Storing a file permanently on the hard drive", "symbol": "□"},
+      {"id": "C", "text": "Increasing the colour depth of images", "symbol": "△"},
+      {"id": "D", "text": "Replacing the operating system", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Think about information that is needed only while the browser is open.",
+    "explanation": "A session cookie stores small pieces of information for one browsing session, such as a login state or shopping basket. It is removed when the session ends.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q028",
+    "topic": "internet_uses",
+    "objective": "5.2.2 Understand blockchain and digital currency transactions",
+    "type": "input",
+    "prompt": "Type the name of the time-stamped digital ledger used to record digital currency transactions.",
+    "context": "Records in it cannot be altered without changing later records.",
+    "answers": ["blockchain"],
+    "hint": "It is made of blocks linked in a chain.",
+    "explanation": "Blockchain is a digital ledger of time-stamped records. It is used to track digital currency transactions in a way that is very difficult to alter.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q029",
+    "topic": "internet_uses",
+    "objective": "5.3.1 Describe cyber security threats",
+    "type": "mcq",
+    "prompt": "A message pretends to be from the facility bank and asks for a password. Which threat is this?",
+    "context": "The attacker is tricking a person, not breaking the encryption.",
+    "options": [
+      {"id": "A", "text": "Phishing", "symbol": "◇"},
+      {"id": "B", "text": "Packet switching", "symbol": "□"},
+      {"id": "C", "text": "Lossless compression", "symbol": "△"},
+      {"id": "D", "text": "Virtual memory", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "It is a deceptive message that 'fishes' for information.",
+    "explanation": "Phishing uses a disguised message to trick someone into revealing sensitive information, such as a password or card details.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q030",
+    "topic": "internet_uses",
+    "objective": "5.3.2 Explain how solutions keep data safe",
+    "type": "match",
+    "prompt": "Match each protection to what it does.",
+    "context": "More than one protection can be used at the same time.",
+    "pairs": [
+      {"left": "Firewall", "right": "Filters incoming and outgoing network traffic"},
+      {"left": "Two-step verification", "right": "Requires a second proof of identity as well as a password"},
+      {"left": "Anti-malware", "right": "Detects and removes harmful software"}
+    ],
+    "hint": "Which one checks network traffic?",
+    "explanation": "A firewall filters traffic, two-step verification adds another identity check and anti-malware finds and removes harmful software.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q031",
+    "topic": "emerging_technologies",
+    "objective": "6.1.1 Describe how sensors, microprocessors and actuators work together",
+    "type": "match",
+    "prompt": "Match each part of an automated system to its role.",
+    "context": "The greenhouse system measures, decides and then acts.",
+    "pairs": [
+      {"left": "Sensor", "right": "Collects data about the environment"},
+      {"left": "Microprocessor", "right": "Compares the data with rules and decides what to do"},
+      {"left": "Actuator", "right": "Produces a physical action, such as opening a valve"}
+    ],
+    "hint": "Which part does the physical action?",
+    "explanation": "An automated system uses sensors to collect data, a microprocessor to make decisions and actuators to carry out physical actions.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q032",
+    "topic": "emerging_technologies",
+    "objective": "6.1.2 Describe advantages and disadvantages of automated systems",
+    "type": "mcq",
+    "prompt": "Which is an advantage of using an automated system in agriculture?",
+    "context": "Consider consistency and working time.",
+    "options": [
+      {"id": "A", "text": "It can water crops consistently without a person watching all day", "symbol": "◇"},
+      {"id": "B", "text": "It never needs any maintenance", "symbol": "□"},
+      {"id": "C", "text": "It always costs less to install than doing nothing", "symbol": "△"},
+      {"id": "D", "text": "It removes the need for sensors", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Automation is good at repeated tasks and consistent decisions.",
+    "explanation": "Automated systems can work continuously and make consistent decisions. However, they can be costly to install and still need maintenance.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q033",
+    "topic": "emerging_technologies",
+    "objective": "6.2.2 Describe the characteristics of a robot",
+    "type": "input",
+    "prompt": "Type the word for the part of a robot that produces movement, such as a motor or servo.",
+    "context": "A robot has a mechanical structure, electrical components and can be programmed.",
+    "answers": ["actuator", "actuators"],
+    "hint": "It is the opposite of a sensor: it acts rather than senses.",
+    "explanation": "An actuator is an electrical or mechanical component that produces movement or another physical action, such as a motor turning a wheel.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q034",
+    "topic": "emerging_technologies",
+    "objective": "6.2.3 Describe advantages and disadvantages of robots",
+    "type": "mcq",
+    "prompt": "Which statement is a valid disadvantage of using robots in a factory?",
+    "context": "Think beyond the robot's ability to repeat tasks.",
+    "options": [
+      {"id": "A", "text": "High setup cost and possible loss of human jobs", "symbol": "◇"},
+      {"id": "B", "text": "Robots cannot be programmed", "symbol": "□"},
+      {"id": "C", "text": "Robots always work more accurately than every human", "symbol": "△"},
+      {"id": "D", "text": "Robots never use sensors", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Consider the social and financial impact.",
+    "explanation": "Robots can be expensive to buy and maintain, and replacing human workers can affect employment. They can also work consistently in dangerous or repetitive tasks.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q035",
+    "topic": "emerging_technologies",
+    "objective": "6.3.2 Describe main characteristics of AI",
+    "type": "mcq",
+    "prompt": "Which set of components belongs to an expert system?",
+    "context": "An expert system is one type of AI system.",
+    "options": [
+      {"id": "A", "text": "Knowledge base, rule base, inference engine and interface", "symbol": "◇"},
+      {"id": "B", "text": "Packet header, payload and trailer", "symbol": "□"},
+      {"id": "C", "text": "MAR, MDR, PC and CIR", "symbol": "△"},
+      {"id": "D", "text": "Compiler, interpreter and assembler", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "It stores knowledge and applies rules to reach conclusions.",
+    "explanation": "An expert system has a knowledge base, a rule base, an inference engine that applies the rules, and an interface for the user.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q036",
+    "topic": "emerging_technologies",
+    "objective": "6.3.3 Explain machine learning",
+    "type": "input",
+    "prompt": "Type the two-word term for a program that can automatically adapt its own processes or data using examples.",
+    "context": "It is a branch of artificial intelligence.",
+    "answers": ["machine learning"],
+    "hint": "It begins with 'machine'.",
+    "explanation": "Machine learning allows a program to adapt its own processes or data automatically, often by finding patterns in examples.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q037",
+    "topic": "algorithm_design",
+    "objective": "7.7 Complete a trace table to document a dry run",
+    "type": "truth",
+    "prompt": "Trace this algorithm with start = 3. For each pass, double the value and add 1. Record the output after each of three passes.",
+    "context": "Pass 1: 3 x 2 + 1. Use the previous output as the next input.",
+    "columns": ["Pass", "Output"],
+    "rows": [
+      {"inputs": ["1"], "answer": "7"},
+      {"inputs": ["2"], "answer": "15"},
+      {"inputs": ["3"], "answer": "31"}
+    ],
+    "input_mode": "number",
+    "hint": "Pass 1 gives 7. Double 7 and add 1 for pass 2.",
+    "explanation": "The sequence is 3, 7, 15, 31. Each pass doubles the previous value and adds one, which is what a trace table records step by step.",
+    "xp": 30,
+    "score": 35
+  },
+  {
+    "id": "q038",
+    "topic": "algorithm_design",
+    "objective": "7.3 Explain the purpose of a given algorithm",
+    "type": "mcq",
+    "prompt": "An algorithm reads ten numbers, adds each one to a running total, then prints total / 10. What is its purpose?",
+    "context": "Look at both the total and the division.",
+    "options": [
+      {"id": "A", "text": "To find the average of the ten numbers", "symbol": "◇"},
+      {"id": "B", "text": "To find the largest number only", "symbol": "□"},
+      {"id": "C", "text": "To sort the numbers into order", "symbol": "△"},
+      {"id": "D", "text": "To count how many numbers are negative", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Dividing a total by the number of items gives a common statistic.",
+    "explanation": "The algorithm totals the values and divides by ten, so it calculates the average (mean) of the ten numbers.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q039",
+    "topic": "algorithm_design",
+    "objective": "7.4 Understand standard methods of solution",
+    "type": "match",
+    "prompt": "Match each standard method to what it does.",
+    "context": "Only common 0478 standard methods are shown.",
+    "pairs": [
+      {"left": "Linear search", "right": "Checks each item in order until the target is found"},
+      {"left": "Bubble sort", "right": "Repeatedly swaps adjacent items that are in the wrong order"},
+      {"left": "Totalling", "right": "Adds each value to a running total"}
+    ],
+    "hint": "Which method compares neighbouring items?",
+    "explanation": "Linear search checks items one by one, bubble sort compares and swaps neighbours, and totalling keeps a running sum.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q040",
+    "topic": "algorithm_design",
+    "objective": "7.8 Identify errors in given algorithms and suggest corrections",
+    "type": "mcq",
+    "prompt": "A linear search loop stops after checking only the first item. Which change is most likely to fix it?",
+    "context": "The search must examine the whole list when the target is absent.",
+    "options": [
+      {"id": "A", "text": "Repeat the comparison for every index in the list", "symbol": "◇"},
+      {"id": "B", "text": "Sort the list after the search finishes", "symbol": "□"},
+      {"id": "C", "text": "Change the list into a single number", "symbol": "△"},
+      {"id": "D", "text": "Remove the target value", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "The loop condition is too narrow.",
+    "explanation": "A linear search must repeat the comparison for each element. Stopping after the first item means later matches will be missed.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q041",
+    "topic": "algorithm_design",
+    "objective": "7.5 Validation checks and 7.6 suitable test data",
+    "type": "match",
+    "prompt": "Match each kind of test data to its meaning.",
+    "context": "A program accepts whole numbers from 1 to 100.",
+    "pairs": [
+      {"left": "Normal data", "right": "A typical acceptable value, such as 50"},
+      {"left": "Extreme data", "right": "The largest or smallest acceptable value, such as 1 or 100"},
+      {"left": "Abnormal data", "right": "Data that should be rejected, such as text"}
+    ],
+    "hint": "Which value would the program refuse?",
+    "explanation": "Normal data is typical, extreme data is at the accepted limit, boundary data includes the neighbouring rejected values, and abnormal data is clearly invalid.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q042",
+    "topic": "algorithm_design",
+    "objective": "7.5(a) Understand validation checks on input data",
+    "type": "mcq",
+    "prompt": "A form requires an age between 11 and 18. Which validation check is being used?",
+    "context": "The check compares the value with allowed limits.",
+    "options": [
+      {"id": "A", "text": "Range check", "symbol": "◇"},
+      {"id": "B", "text": "Presence check", "symbol": "□"},
+      {"id": "C", "text": "Format check", "symbol": "△"},
+      {"id": "D", "text": "Length check", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "It checks that the value lies within a span.",
+    "explanation": "A range check tests that an input is between a minimum and maximum value. Here the allowed range is 11 to 18.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q043",
+    "topic": "programming",
+    "objective": "8.1.1 Declare and use variables and constants; 8.1.2 basic data types",
+    "type": "code",
+    "prompt": "The robot needs an integer variable called battery set to 100. Complete the missing line in the Python snippet.",
+    "context": "Use a meaningful identifier and the value 100.",
+    "starter": "battery = 0\n# replace the line above",
+    "answers": ["battery = 100", "battery=100"],
+    "hint": "Assign the number 100 to the variable using =.",
+    "explanation": "In Python, 'battery = 100' declares or updates an integer variable. A constant would not be changed later in the program.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q044",
+    "topic": "programming",
+    "objective": "8.1.3 Understand and use input and output",
+    "type": "code",
+    "prompt": "Complete the snippet so it prints the value stored in battery.",
+    "context": "Python uses a built-in function for output.",
+    "starter": "battery = 100\n# add the output line below\n",
+    "answers": ["print(battery)", "battery=100\nprint(battery)", "battery = 100\nprint(battery)"],
+    "hint": "The function name means to display something on screen.",
+    "explanation": "print(battery) outputs the current value of the variable. In an exam, the equivalent pseudocode would be OUTPUT battery.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q045",
+    "topic": "programming",
+    "objective": "8.1.4(c) Understand and use iteration (count-controlled loops)",
+    "type": "code",
+    "prompt": "Complete the loop so the robot beeps exactly five times. Write the missing for-loop line.",
+    "context": "range(5) produces the numbers 0, 1, 2, 3 and 4.",
+    "starter": "# write one line that loops five times\n",
+    "answers": ["for i in range(5):", "for i in range(0,5):", "for i in range(0, 5):", "for _ in range(5):"],
+    "hint": "A count-controlled loop in Python uses 'for' and 'range'.",
+    "explanation": "for i in range(5): repeats the indented block five times. This is a count-controlled loop, known as a FOR loop in pseudocode.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q046",
+    "topic": "programming",
+    "objective": "8.1.4(b) Understand and use selection",
+    "type": "code",
+    "prompt": "Complete the missing condition so the robot stops only when battery is below 20.",
+    "context": "Use the variable battery and the number 20.",
+    "starter": "if ______:\n    stop()",
+    "answers": ["battery < 20", "if battery < 20:", "if battery<20:"],
+    "hint": "Which relational operator means 'less than'?",
+    "explanation": "The condition battery < 20 is true only when the value is below 20. Selection chooses whether the indented statement runs.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q047",
+    "topic": "programming",
+    "objective": "8.1.4(d) Understand totalling and counting",
+    "type": "code",
+    "prompt": "Complete the missing line that adds each reading to the running total.",
+    "context": "The variable total starts at 0 and reading is the current value.",
+    "starter": "total = 0\nfor reading in readings:\n    ______",
+    "answers": ["total = total + reading", "total+=reading", "total += reading"],
+    "hint": "Assign the old total plus the current reading back to total.",
+    "explanation": "total = total + reading updates a running total on each pass. This is the totalling pattern used in many IGCSE algorithms.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q048",
+    "topic": "programming",
+    "objective": "8.1.8 Understand how to create a maintainable program",
+    "type": "mcq",
+    "prompt": "Which change makes a program more maintainable?",
+    "context": "Another programmer will need to read your code.",
+    "options": [
+      {"id": "A", "text": "Use meaningful identifier names and relevant comments", "symbol": "◇"},
+      {"id": "B", "text": "Remove all comments to make the file shorter", "symbol": "□"},
+      {"id": "C", "text": "Use names such as a, b and c for everything", "symbol": "△"},
+      {"id": "D", "text": "Put all the code on one line", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "Maintainable code is easy for someone else to understand.",
+    "explanation": "Meaningful identifiers, relevant comments, procedures and functions make code easier to read, test and change later.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q049",
+    "topic": "databases",
+    "objective": "9.1 Define a single-table database; 9.2 suggest suitable data types",
+    "type": "match",
+    "prompt": "Match each piece of robot data to a suitable data type.",
+    "context": "Use the basic data types from the 0478 syllabus.",
+    "pairs": [
+      {"left": "robot_id", "right": "Integer"},
+      {"left": "robot_name", "right": "Text / alphanumeric"},
+      {"left": "is_active", "right": "Boolean"}
+    ],
+    "hint": "Which field can only be true or false?",
+    "explanation": "A numeric identifier is an integer, a name is text, and a field with only two states is Boolean.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q050",
+    "topic": "databases",
+    "objective": "9.3 Understand the purpose of a primary key",
+    "type": "input",
+    "prompt": "Type the two-word term for a field that uniquely identifies each record in a table.",
+    "context": "No two records may have the same value in this field.",
+    "answers": ["primary key"],
+    "hint": "It is a special key, not a door key.",
+    "explanation": "A primary key uniquely identifies each record in a table. For example, robot_id can be a primary key if every robot has a different ID.",
+    "xp": 20,
+    "score": 25
+  },
+  {
+    "id": "q051",
+    "topic": "databases",
+    "objective": "9.4 Read, understand and complete SQL scripts; SELECT and WHERE",
+    "type": "sql",
+    "prompt": "Write a SQL query that returns the name of every robot whose status is 'active' from the table robots.",
+    "context": "Table fields: robot_id, name, status, battery.",
+    "starter": "SELECT ______ FROM robots WHERE ______;",
+    "answers": [
+      "SELECT name FROM robots WHERE status = 'active'",
+      "SELECT name FROM robots WHERE status='active'"
+    ],
+    "hint": "Select the name field and filter status using WHERE.",
+    "explanation": "SELECT name chooses the field, FROM robots chooses the table, and WHERE status = 'active' filters the records.",
+    "xp": 30,
+    "score": 35
+  },
+  {
+    "id": "q052",
+    "topic": "databases",
+    "objective": "9.4 Use SQL with AND and multiple conditions",
+    "type": "sql",
+    "prompt": "Write a SQL query that returns the name of robots with status 'active' and battery greater than 50.",
+    "context": "Use AND to combine two conditions.",
+    "starter": "SELECT name FROM robots WHERE ...;",
+    "answers": [
+      "SELECT name FROM robots WHERE status = 'active' AND battery > 50",
+      "SELECT name FROM robots WHERE battery > 50 AND status = 'active'"
+    ],
+    "hint": "Both conditions must be true for a record to be returned.",
+    "explanation": "AND returns records only when both conditions are true: the status is active and the battery value is greater than 50.",
+    "xp": 35,
+    "score": 40
+  },
+  {
+    "id": "q053",
+    "topic": "databases",
+    "objective": "9.4 Use SQL ORDER BY",
+    "type": "sql",
+    "prompt": "Write a SQL query that returns name and battery from robots, ordered by battery from highest to lowest.",
+    "context": "Descending order puts the largest value first.",
+    "starter": "SELECT name, battery FROM robots ...;",
+    "answers": [
+      "SELECT name, battery FROM robots ORDER BY battery DESC",
+      "SELECT name,battery FROM robots ORDER BY battery DESCENDING",
+      "SELECT name, battery FROM robots ORDER BY battery DESCENDING"
+    ],
+    "hint": "Use ORDER BY followed by the field and DESC.",
+    "explanation": "ORDER BY battery DESC sorts the records by battery in descending order, so the highest battery appears first.",
+    "xp": 30,
+    "score": 35
+  },
+  {
+    "id": "q054",
+    "topic": "databases",
+    "objective": "9.4 Use SQL COUNT",
+    "type": "sql",
+    "prompt": "Write a SQL query that counts all records in the robots table and returns the count.",
+    "context": "The aggregate function counts rows.",
+    "starter": "SELECT ... FROM robots;",
+    "answers": [
+      "SELECT COUNT(*) FROM robots",
+      "SELECT COUNT(*) AS count FROM robots"
+    ],
+    "hint": "The function is followed by (*) to count every record.",
+    "explanation": "COUNT(*) counts every record in the table. AS can be used to give the result column a readable name.",
+    "xp": 30,
+    "score": 35
+  },
+  {
+    "id": "q055",
+    "topic": "boolean_logic",
+    "objective": "10.1 Identify and use standard logic gate symbols; 10.2 define logic gates",
+    "type": "match",
+    "prompt": "Match each logic gate to its output rule.",
+    "context": "Only two-input gates are used in this mission, except NOT.",
+    "pairs": [
+      {"left": "AND", "right": "Output is 1 only when both inputs are 1"},
+      {"left": "OR", "right": "Output is 1 when at least one input is 1"},
+      {"left": "XOR", "right": "Output is 1 when exactly one input is 1"},
+      {"left": "NOT", "right": "Output is the opposite of its single input"}
+    ],
+    "hint": "Which gate needs both inputs to be 1?",
+    "explanation": "AND needs both inputs high, OR needs at least one, XOR needs exactly one, and NOT inverts a single input.",
+    "xp": 30,
+    "score": 35
+  },
+  {
+    "id": "q056",
+    "topic": "boolean_logic",
+    "objective": "10.2 Define NAND and NOR gates",
+    "type": "mcq",
+    "prompt": "A NAND gate gives output 0 only when both inputs are 1. What is the output of NAND with inputs 1 and 0?",
+    "context": "NAND is NOT AND.",
+    "options": [
+      {"id": "A", "text": "1", "symbol": "◇"},
+      {"id": "B", "text": "0", "symbol": "□"},
+      {"id": "C", "text": "2", "symbol": "△"},
+      {"id": "D", "text": "It cannot be determined", "symbol": "○"}
+    ],
+    "answer": "A",
+    "hint": "First work out AND, then invert it.",
+    "explanation": "1 AND 0 is 0, so NOT (1 AND 0) is 1. A NAND output is 0 only when both inputs are 1.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q057",
+    "topic": "boolean_logic",
+    "objective": "10.3(b) Complete a truth table from a logic expression",
+    "type": "truth",
+    "prompt": "Complete the output column for A AND B.",
+    "context": "Rows are shown in the order A B.",
+    "columns": ["A", "B", "A AND B"],
+    "rows": [
+      {"inputs": ["0", "0"], "answer": "0"},
+      {"inputs": ["0", "1"], "answer": "0"},
+      {"inputs": ["1", "0"], "answer": "0"},
+      {"inputs": ["1", "1"], "answer": "1"}
+    ],
+    "hint": "AND gives 1 only when both inputs are 1.",
+    "explanation": "The AND output is 1 only for the final row, A = 1 and B = 1. All other rows give 0.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q058",
+    "topic": "boolean_logic",
+    "objective": "10.3(b) Complete a truth table from a logic circuit",
+    "type": "truth",
+    "prompt": "Complete the output column for A OR B.",
+    "context": "Rows are shown in the order A B.",
+    "columns": ["A", "B", "A OR B"],
+    "rows": [
+      {"inputs": ["0", "0"], "answer": "0"},
+      {"inputs": ["0", "1"], "answer": "1"},
+      {"inputs": ["1", "0"], "answer": "1"},
+      {"inputs": ["1", "1"], "answer": "1"}
+    ],
+    "hint": "OR gives 1 when at least one input is 1.",
+    "explanation": "OR gives 0 only when both inputs are 0. Every other combination produces 1.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q059",
+    "topic": "boolean_logic",
+    "objective": "10.3(c) Write a logic expression from a truth table",
+    "type": "input",
+    "prompt": "Write the Boolean expression for a door that opens when A is 1 OR B is 1. Use the variable names A and B and the word OR.",
+    "context": "Type the expression exactly using upper-case variable names.",
+    "answers": ["a or b", "A OR B", "A or B", "a OR b"],
+    "hint": "The truth table has output 1 for three rows, which matches the OR gate.",
+    "explanation": "The expression A OR B is 1 whenever at least one of A or B is 1.",
+    "xp": 25,
+    "score": 30
+  },
+  {
+    "id": "q060",
+    "topic": "boolean_logic",
+    "objective": "10.3(c) Write a logic expression from a problem statement",
+    "type": "input",
+    "prompt": "Write the Boolean expression for a shield that is active when sensor A is 1 AND sensor B is NOT 1. Use A, B, AND and NOT.",
+    "context": "Type the expression without brackets.",
+    "answers": ["a and not b", "A AND NOT B", "A and NOT B", "A AND not B"],
+    "hint": "NOT applies to B only, then combine with A.",
+    "explanation": "A AND NOT B is 1 only when A is 1 and B is 0. This matches the shield rule.",
+    "xp": 30,
+    "score": 35
+  }
+]

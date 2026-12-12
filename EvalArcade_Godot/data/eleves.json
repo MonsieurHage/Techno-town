@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "classe": "4e B - 20 eleves",
+  "eleves": [
+    {"id": 1, "prenom": "Lea", "profil": "en difficulté", "besoin": "etayage", "variant": 0, "detail": "Delossier au debut de chaque exercice"},
+    {"id": 2, "prenom": "Adam", "profil": "avance", "besoin": "defi", "variant": 1, "detail": "Va vite, besoin de transfert"},
+    {"id": 3, "prenom": "Ines", "profil": "curieuse", "besoin": "feedback", "variant": 2, "detail": "Pose beaucoup de questions"},
+    {"id": 4, "prenom": "Malik", "profil": "en difficulté", "besoin": "reformulation", "variant": 3, "detail": "Comprend a l'oral, bloque sur l'ecrit"},
+    {"id": 5, "prenom": "Chloe", "profil": "a l'aise", "besoin": "argumentation", "variant": 4, "detail": "Repond juste sans justifier"},
+    {"id": 6, "prenom": "Noah", "profil": "timide", "besoin": "confiance", "variant": 5, "detail": "N'ose pas demander de l'aide"},
+    {"id": 7, "prenom": "Sofia", "profil": "curieuse", "besoin": "autonomie", "variant": 6, "detail": "Aime chercher des exemples"},
+    {"id": 8, "prenom": "Lucas", "profil": "a l'aise", "besoin": "precision", "variant": 7, "detail": "Travail soigne, vocabulaire imprecis"},
+    {"id": 9, "prenom": "Amina", "profil": "en cours d'acquisition", "besoin": "modele", "variant": 2, "detail": "A besoin d'exemples concrets"},
+    {"id": 10, "prenom": "Hugo", "profil": "avance", "besoin": "approfondissement", "variant": 1, "detail": "Maitrise les bases"},
+    {"id": 11, "prenom": "Emma", "profil": "timide", "besoin": "verbalisation", "variant": 0, "detail": "A des idees, les garde pour elle"},
+    {"id": 12, "prenom": "Rayan", "profil": "a l'aise", "besoin": "transfert", "variant": 3, "detail": "Reussit l'entrainement, bloque sur le transfert"},
+    {"id": 13, "prenom": "Jade", "profil": "curieuse", "besoin": "feedback", "variant": 4, "detail": "Aime comprendre le pourquoi"},
+    {"id": 14, "prenom": "Theo", "profil": "en difficulté", "besoin": "autoevaluation", "variant": 5, "detail": "Surestime souvent sa maitrise"},
+    {"id": 15, "prenom": "Nour", "profil": "allophone", "besoin": "accessibilite", "variant": 6, "detail": "Maitrise le concept, ecrit avec difficulté"},
+    {"id": 16, "prenom": "Louis", "profil": "absenteiste", "besoin": "diagnostic", "variant": 7, "detail": "A manque deux sequences"},
+    {"id": 17, "prenom": "Manon", "profil": "a l'aise", "besoin": "exigence", "variant": 2, "detail": "Fournit un travail rapide mais superficiel"},
+    {"id": 18, "prenom": "Youssef", "profil": "curieux", "besoin": "sens", "variant": 3, "detail": "Questionne l'utilite des notations"},
+    {"id": 19, "prenom": "Alice", "profil": "en cours d'acquisition", "besoin": "temps", "variant": 4, "detail": "A besoin de plus de temps"},
+    {"id": 20, "prenom": "Gabriel", "profil": "avance", "besoin": "creativite", "variant": 5, "detail": "Aime produire des schemas et des affiches"}
+  ]
+}

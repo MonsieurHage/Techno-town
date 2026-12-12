@@ -1,0 +1,281 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+Décrypter le numérique, transformer l’enseignement – Cahiers disciplinaires 
+No 05 
+Novembre 
+2026 
+Figure 1 : Jenny Kidd & Synthetic Pasts / https://betterimagesofai.org/ / https://creativecommons.org/licenses/by/4.0  
+
+ 
+ 
+SOMMAIRE 
+ 
+INTRODUCTION...............................................................................................................................................................3 
+ACTUALITÉS ............................................................................................................................................................ 4 
+ 
+L'intelligence artificielle au cœur du nouveau programme de SNT en classe de seconde 
+(rentrée 2027).........................................................................................................................................3 
+ 
+EN DIRECT DES ACADÉMIES ................................................................................................................................. 4 
+ 
+Passe ton hack d’abord : témoignage d’une académie.............................................................................5 
+ 
+Une option « Informatique et IA » au collège................................................................................................ 5 
+ 
+Liaison Collège-Lycée : la programmation entre pairs au cœur des Cordées de la 
+Réussite....................................................................................................................................................6 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+3  
+ 
+INTRODUCTION 
+ 
+Cette cinquième lettre d’information s'ouvre sur la rénovation du programme de SNT en classe de seconde 
+pour la rentrée 2027, une évolution axée sur l'intelligence artificielle. Cette réforme ambitieuse donnera aux 
+élèves les clés d'une maîtrise éclairée et critique de ces technologies, en analysant leurs impacts sociétaux, 
+juridiques et environnementaux. 
+Face à l'explosion des menaces informatiques, la cybersécurité n'est plus une simple option technique, 
+mais une priorité stratégique et citoyenne incontournable. Les événements récents – illustrés par des  
+fuites de données massives ayant touché des millions d'usagers au sein de grandes institutions publiques, 
+d'entreprises et de sous-traitants – rappellent que la vulnérabilité d'une seule brique logicielle peut 
+fragiliser l'ensemble d'une chaîne numérique. Alors que la sensibilisation quotidienne des utilisateurs et la 
+protection des données demeurent des remparts essentiels pour garantir la confiance numérique ainsi 
+que la continuité de nos services publics et économiques, le concours « Passe ton Hack d’abord » illustre 
+la coopération entre deux ministères et permet aux élèves qui le souhaitent de s’engager dans une 
+démarche ludique autour de la cybersécurité. 
+Une académie présente ensuite une expérimentation sur l'enseignement de l'IA au collège. En intégrant 
+cette sensibilisation dès le collège, l’objectif est de favoriser l'égalité des chances et la mixité dans les filières 
+scientifiques avant les choix d'orientation, tout en assurant une transition naturelle vers l’enseignement de 
+SNT et la spécialité NSI au lycée. Ce cadre pédagogique s'appuie sur une option « Informatique & IA » pour 
+sensibiliser les jeunes aux enjeux éthiques, à la cybersécurité, à la protection des données et à l'impact 
+environnemental du numérique. 
+Enfin, un dispositif adossé aux « Cordées de la réussite » illustre la liaison collège-lycée pour la spécialité NSI, 
+essentielle pour garantir un parcours fluide et cohérent. L’objectif est double : favoriser la mixité filles-
+garçons dans les filières informatiques et développer le tutorat entre pairs. Grâce à des projets conjoints 
+entre collégiens et lycéens, cette dynamique crée un climat de confiance, renforce la transmission des 
+savoirs et prépare sereinement les élèves aux exigences de la spécialité NSI. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ACTUALITÉS 
+ 
+L'intelligence artificielle au cœur du nouveau 
+programme de SNT en classe de seconde (rentrée 2027) 
+Le Conseil supérieur des programmes (CSP) a été saisi par le ministère de l'Éducation nationale afin de 
+réviser l'enseignement de SNT en classe de seconde. Prévue pour la rentrée 2027, cette réforme vise à doter 
+les élèves d'une maîtrise éclairée de l'intelligence artificielle. Installé le 15 septembre 2026 et copiloté par 
+Marc De Falco (IGÉSR) et Charlotte Laclau (Télécom Paris), le groupe de travail rassemble des experts de la 
+recherche (Ericsson, IRISA, universités), des inspecteurs généraux et pédagogiques, ainsi que des enseignants 
+de terrain (mathématiques et NSI).  
+Le futur programme, synthétique et évolutif, s'articule autour de quatre axes majeurs :  
+▪ Aborder les bases de l'IA, la gestion des données, leurs biais et la souveraineté numérique. 
+▪ Analyser les impacts sociétaux, juridiques et environnementaux en lien avec l'EMI et l'EMC. 
+▪ Promouvoir la parité et susciter des vocations scientifiques chez tous les élèves. 
+▪ Formuler un avis pour proposer des contenus et des modalités de formation adaptés à la voie 
+professionnelle. 
+Le projet de programme révisé est attendu pour la fin de l’année 2026. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2 : unDraw 
+
+5  
+ 
+EN DIRECT DES ACADÉMIES 
+ 
+Passe ton hack d’abord : témoignage d’une académie 
+« Passe ton hack d’abord » est un concours organisé conjointement par le 
+Commandement de la cyberdéfense (COMCYBER) et la DGESCO, proposant des 
+défis de cybersécurité en équipe. Ce grand jeu en ligne permet aux élèves de se 
+glisser directement dans la peau de cyber-combattants. Leur mission consiste à 
+déjouer des cyberattaques fictives, à décoder des énigmes complexes et à mener des enquêtes numériques. 
+C'est une aventure collective où l'entraide et l'esprit logique sont les meilleurs atouts pour réussir. C’est une 
+opportunité remarquable pour découvrir les métiers d'avenir du numérique. 
+ 
+Dans l’académie de Nice, il rencontre un franc 
+succès et la participation des élèves a progressé 
+chaque année depuis la création de ce concours 
+(2024). 
+Dans le cadre de ce concours, le lycée Beaussier  
+de La Seyne-sur-Mer a eu l’opportunité de  
+recevoir la visite de l’Amiral Sébastien, adjoint  
+au commandant de la cyberdéfense, qui a pu 
+échanger avec les élèves de l’établissement sur  
+les métiers en lien avec la cybersécurité. 
+ 
+ 
+ 
+ 
+Une option « Informatique et IA » au collège 
+Depuis la rentrée 2026, l’académie d’Orléans-Tours propose une nouvelle option  
+« Informatique & IA », de la 6e à la 3e. Cette option permet aux élèves de mieux 
+comprendre le monde numérique et de développer leurs compétences en 
+informatique et en intelligence artificielle. 
+Les élèves découvrent progressivement la programmation. Ils commencent 
+notamment avec Scratch, puis utilisent Python pour apprendre à créer des programmes. 
+Figure 3 
+
+ 
+Ils découvrent également la création de 
+pages web en HTML et CSS.  
+L’option ne consiste pas seulement à 
+apprendre à coder. Les élèves découvrent 
+également le fonctionnement des 
+données et des systèmes d’intelligence 
+artificielle et réfléchissent aussi aux usages 
+et aux conséquences du numérique. 
+Ils abordent des sujets comme la cybersécurité, les données personnelles, les fausses informations, les biais 
+de l’intelligence artificielle et l’impact environnemental du numérique. 
+L’apprentissage se fait principalement à travers des projets et des activités pratiques : 
+▪ En 6e, les élèves découvrent les algorithmes et les composants d’un ordinateur.  
+▪ En 5e, ils peuvent créer des jeux et des mini-sites web.  
+▪ En 4e, ils approfondissent Python et étudient les données et les biais de l’IA.  
+▪ En 3e, ils deviennent plus autonomes et peuvent réaliser des projets comme des applications, des 
+sites web ou des travaux utilisant l’IA générative. 
+L’option « Informatique & IA » permet donc aux collégiens de comprendre, créer et utiliser le numérique de 
+manière réfléchie. Elle leur donne également l’occasion de découvrir les métiers et les formations liés à 
+l’informatique et à l’intelligence artificielle. 
+Pour aller plus loin : https://pedagogie.ac-orleans-tours.fr/spip.php?article4611 
+ 
+Liaison Collège-Lycée : la programmation entre pairs au 
+cœur des Cordées de la Réussite 
+ 
+Pour la troisième année consécutive, des élèves de terminale spécialité NSI 
+accueillent des collégiens de 4ᵉ et 3ᵉ issus de classes CHAMS (classes à horaires 
+aménagés mathématiques et sciences) et d’ateliers ISI (initiation aux sciences de 
+l’ingénieur). Intégrée au dispositif des Cordées de la Réussite, cette action d'une 
+durée de deux heures vise à renforcer la liaison inter-degrés et à promouvoir la 
+culture numérique. 
+ 
+Figure 4 : académie d’Orléans-Tours 
+
+7  
+ 
+Installés par binômes en laboratoire NSI, 
+les collégiens sont guidés par les lycéens 
+pour concevoir ensemble un projet ludique 
+en MicroPython sur micro-contrôleur 
+M5Stack. À travers le développement d'un 
+petit jeu vidéo, la manipulation de capteurs 
+et la communication Wi-Fi avec un 
+smartphone, les élèves découvrent la 
+programmation événementielle. 
+ 
+ 
+Cette démarche d'apprentissage entre pairs offre un double bénéfice : elle sollicite chez les lycéens des 
+compétences de vulgarisation et de transmission de savoirs (préparation en amont, posture d'explication), 
+tout en permettant aux collégiens d'aborder de manière plutôt naturelle un vrai langage de programmation. 
+Dans un second temps, sans les élèves de terminale, les collégiens prennent possession du micro-contrôleur 
+M5Stack. À l'aide d’une interface Blockly, parfaitement adaptée au cycle 4, ils consolident leurs acquis en 
+réalisant leurs propres créations : affichage d'émojis, programmation de séquences musicales ou gestion des 
+interactions boutons. 
+Cette démarche de médiation numérique montre à chaque fois une belle efficacité : les enseignants de 
+collège accompagnateurs s’étonnent de la facilité d'engagement et la rapidité de prise en main de leurs 
+élèves, directement encouragées par l'accompagnement personnalisé et bienveillant des lycéens. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5 :  Une classe de 4ᵉ CHAMS du collège Victor Hugo dans une  
+classe de terminale NSI du lycée Edmond Perrier à Tulle (19) 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Cahier ÉduNum proposé par la direction du numérique pour l’éducation 
+Bureau de l’accompagnement des usages et de l’expérience utilisateur (DNE-TN3) 
+  Contact courriel 
+ 
+Vous recevez cette lettre car vous êtes abonné aux Cahiers ÉduNum SNT-NSI 
+Souhaitez-vous continuer à recevoir les Cahiers ÉduNum SNT-NSI ? 
+ 
+Abonnement / Désabonnement 
+ 
+À tout moment, vous disposez d’un droit d’accès, de modification, de rectification  
+et de suppression des données qui vous concernent (articles 15 et suivants du RGPD). 
+Pour consulter nos mentions légales, cliquez ici. 
+ 

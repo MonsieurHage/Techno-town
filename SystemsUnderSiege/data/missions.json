@@ -1,0 +1,572 @@
+[
+  {
+    "id": "m01_binary_gate",
+    "number": 1,
+    "title": "The Binary Gate",
+    "topic": "data_representation",
+    "zone": "Data Encoding Wing",
+    "difficulty": "Foundation",
+    "briefing": [
+      "Control: rogue maintenance units have sealed the Data Encoding Wing.",
+      "Use your Logic Pulse to disable the units, then work through the three consoles. Each answer you unlock restores part of the security gate.",
+      "Remember: an incorrect answer is useful feedback, not a failure. Read the explanation and try again."
+    ],
+    "objectives": [
+      "Disable the rogue maintenance units with the Logic Pulse.",
+      "Convert between denary, binary and hexadecimal at the consoles.",
+      "Open the security gate and reach the debrief point."
+    ],
+    "drone_count": 3,
+    "stations": [
+      {
+        "id": "m01_s1",
+        "label": "Conversion Console",
+        "action": "Restore the gate keypad",
+        "model": "console",
+        "questions": [
+          "q001",
+          "q002",
+          "q061",
+          "q062"
+        ]
+      },
+      {
+        "id": "m01_s2",
+        "label": "Hex Relay",
+        "action": "Reconnect the address bus",
+        "model": "relay",
+        "questions": [
+          "q003",
+          "q004",
+          "q063",
+          "q064"
+        ]
+      },
+      {
+        "id": "m01_s3",
+        "label": "Media Vault",
+        "action": "Verify the stored image and sound",
+        "model": "vault",
+        "questions": [
+          "q005",
+          "q006",
+          "q065",
+          "q066"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m02_signal_relay",
+    "number": 2,
+    "title": "Signal Relay",
+    "topic": "data_transmission",
+    "zone": "Transmission Deck",
+    "difficulty": "Foundation",
+    "briefing": [
+      "A corrupted relay is sending damaged packets across the facility.",
+      "Inspect the packet structure, choose the right transmission method and repair the error checks.",
+      "Each repaired console improves the relay's signal strength."
+    ],
+    "objectives": [
+      "Identify packet fields and packet switching behaviour.",
+      "Repair parity and ARQ error checking.",
+      "Explain why encryption protects data in transit."
+    ],
+    "drone_count": 3,
+    "stations": [
+      {
+        "id": "m02_s1",
+        "label": "Packet Bench",
+        "action": "Rebuild the packet header",
+        "model": "console",
+        "questions": [
+          "q007",
+          "q008",
+          "q067",
+          "q068"
+        ]
+      },
+      {
+        "id": "m02_s2",
+        "label": "Error Check Relay",
+        "action": "Restore the parity circuit",
+        "model": "relay",
+        "questions": [
+          "q009",
+          "q010",
+          "q069",
+          "q070"
+        ]
+      },
+      {
+        "id": "m02_s3",
+        "label": "Secure Uplink",
+        "action": "Authenticate the uplink",
+        "model": "vault",
+        "questions": [
+          "q011",
+          "q012",
+          "q071",
+          "q072"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m03_cpu_core",
+    "number": 3,
+    "title": "CPU Core",
+    "topic": "hardware",
+    "zone": "Processor Chamber",
+    "difficulty": "Foundation",
+    "briefing": [
+      "The facility processor has forgotten how to fetch its own instructions.",
+      "Match CPU components to their jobs, select suitable sensors and choose the right storage technology.",
+      "Complete the hardware diagnostics to restart the chamber."
+    ],
+    "objectives": [
+      "Recall the registers, units and buses of the Von Neumann architecture.",
+      "Choose suitable input devices and sensors.",
+      "Compare primary, secondary, virtual and cloud storage."
+    ],
+    "drone_count": 4,
+    "stations": [
+      {
+        "id": "m03_s1",
+        "label": "Architecture Console",
+        "action": "Map the CPU components",
+        "model": "console",
+        "questions": [
+          "q013",
+          "q014",
+          "q073",
+          "q074"
+        ]
+      },
+      {
+        "id": "m03_s2",
+        "label": "Sensor Array",
+        "action": "Calibrate the input devices",
+        "model": "relay",
+        "questions": [
+          "q015",
+          "q016",
+          "q075",
+          "q076"
+        ]
+      },
+      {
+        "id": "m03_s3",
+        "label": "Storage Bank",
+        "action": "Select the correct storage tier",
+        "model": "vault",
+        "questions": [
+          "q017",
+          "q018",
+          "q077",
+          "q078"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m04_boot_sequence",
+    "number": 4,
+    "title": "Boot Sequence",
+    "topic": "software",
+    "zone": "Systems Software Suite",
+    "difficulty": "Intermediate",
+    "briefing": [
+      "The operating system will not finish its boot sequence.",
+      "Trace the layers from hardware to applications, handle a simulated interrupt and choose the right language translator.",
+      "Your Answers restore the services the rest of the facility depends on."
+    ],
+    "objectives": [
+      "Distinguish system software from application software.",
+      "Describe interrupt handling.",
+      "Compare compilers, interpreters and IDE tools."
+    ],
+    "drone_count": 4,
+    "stations": [
+      {
+        "id": "m04_s1",
+        "label": "Boot Console",
+        "action": "Restore the software layers",
+        "model": "console",
+        "questions": [
+          "q019",
+          "q020",
+          "q079",
+          "q080"
+        ]
+      },
+      {
+        "id": "m04_s2",
+        "label": "Interrupt Monitor",
+        "action": "Service the interrupt",
+        "model": "relay",
+        "questions": [
+          "q021",
+          "q022",
+          "q081",
+          "q082"
+        ]
+      },
+      {
+        "id": "m04_s3",
+        "label": "Translator Bay",
+        "action": "Select the translator",
+        "model": "vault",
+        "questions": [
+          "q023",
+          "q024",
+          "q083",
+          "q084"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m05_web_gateway",
+    "number": 5,
+    "title": "Web Gateway",
+    "topic": "internet_uses",
+    "zone": "Network Access Hall",
+    "difficulty": "Intermediate",
+    "briefing": [
+      "A phishing page has replaced the facility's gateway.",
+      "Check how URLs and DNS locate web pages, then identify the security measures that keep accounts safe.",
+      "Restore the gateway without sharing any personal data."
+    ],
+    "objectives": [
+      "Explain the roles of the internet, web, URL, DNS and HTTP.",
+      "Describe cookies and digital currency records.",
+      "Recognise cyber security threats and protections."
+    ],
+    "drone_count": 4,
+    "stations": [
+      {
+        "id": "m05_s1",
+        "label": "URL Router",
+        "action": "Resolve the web address",
+        "model": "console",
+        "questions": [
+          "q025",
+          "q026",
+          "q085",
+          "q086"
+        ]
+      },
+      {
+        "id": "m05_s2",
+        "label": "Cookie Store",
+        "action": "Inspect session data",
+        "model": "relay",
+        "questions": [
+          "q027",
+          "q028",
+          "q087",
+          "q088"
+        ]
+      },
+      {
+        "id": "m05_s3",
+        "label": "Security Desk",
+        "action": "Block the threat",
+        "model": "vault",
+        "questions": [
+          "q029",
+          "q030",
+          "q089",
+          "q090"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m06_auto_lab",
+    "number": 6,
+    "title": "Automation Lab",
+    "topic": "emerging_technologies",
+    "zone": "Robotics Laboratory",
+    "difficulty": "Intermediate",
+    "briefing": [
+      "The lab's automated greenhouse has started watering the servers.",
+      "Reconfigure the sensor-processor-actuator loop, assess the robots and audit the expert system.",
+      "Every correct choice makes the lab safer and more efficient."
+    ],
+    "objectives": [
+      "Describe how sensors, microprocessors and actuators work together.",
+      "Identify robot characteristics and evaluate their use.",
+      "Explain expert systems and machine learning."
+    ],
+    "drone_count": 5,
+    "stations": [
+      {
+        "id": "m06_s1",
+        "label": "Control Loop",
+        "action": "Reconnect the automation loop",
+        "model": "console",
+        "questions": [
+          "q031",
+          "q032",
+          "q091",
+          "q092"
+        ]
+      },
+      {
+        "id": "m06_s2",
+        "label": "Robot Bench",
+        "action": "Verify the service robot",
+        "model": "relay",
+        "questions": [
+          "q033",
+          "q034",
+          "q093",
+          "q094"
+        ]
+      },
+      {
+        "id": "m06_s3",
+        "label": "AI Audit Terminal",
+        "action": "Audit the expert system",
+        "model": "vault",
+        "questions": [
+          "q035",
+          "q036",
+          "q095",
+          "q096"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m07_drone_path",
+    "number": 7,
+    "title": "Drone Path",
+    "topic": "algorithm_design",
+    "zone": "Algorithm Range",
+    "difficulty": "Advanced",
+    "briefing": [
+      "A delivery drone is following a broken route through the facility.",
+      "Trace the algorithm, choose the correct standard method and test the route with boundary data.",
+      "Fixing the logic stops the drone before it reaches the server room."
+    ],
+    "objectives": [
+      "Complete a trace table for a dry run.",
+      "Recognise linear search, totalling and sorting methods.",
+      "Select normal, abnormal, extreme and boundary test data."
+    ],
+    "drone_count": 5,
+    "stations": [
+      {
+        "id": "m07_s1",
+        "label": "Trace Terminal",
+        "action": "Complete the dry run",
+        "model": "console",
+        "questions": [
+          "q037",
+          "q038",
+          "q097",
+          "q098"
+        ]
+      },
+      {
+        "id": "m07_s2",
+        "label": "Method Selector",
+        "action": "Choose the standard method",
+        "model": "relay",
+        "questions": [
+          "q039",
+          "q040",
+          "q099",
+          "q100"
+        ]
+      },
+      {
+        "id": "m07_s3",
+        "label": "Test Bench",
+        "action": "Validate the test data",
+        "model": "vault",
+        "questions": [
+          "q041",
+          "q042",
+          "q101",
+          "q102"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m08_python_lab",
+    "number": 8,
+    "title": "Python Lab",
+    "topic": "programming",
+    "zone": "Code Workshop",
+    "difficulty": "Advanced",
+    "briefing": [
+      "The maintenance robot's control program has been corrupted.",
+      "Repair short Python snippets, choose the right control structure and write a maintainable solution.",
+      "The exam may ask for pseudocode; these repairs build the same logic using Python."
+    ],
+    "objectives": [
+      "Use variables, selection and iteration correctly.",
+      "Trace and fix short program fragments.",
+      "Write clear, maintainable code with meaningful identifiers."
+    ],
+    "drone_count": 5,
+    "stations": [
+      {
+        "id": "m08_s1",
+        "label": "Code Console",
+        "action": "Repair the variable declarations",
+        "model": "console",
+        "questions": [
+          "q043",
+          "q044",
+          "q103",
+          "q104"
+        ]
+      },
+      {
+        "id": "m08_s2",
+        "label": "Loop Panel",
+        "action": "Restore the loop",
+        "model": "relay",
+        "questions": [
+          "q045",
+          "q046",
+          "q105",
+          "q106"
+        ]
+      },
+      {
+        "id": "m08_s3",
+        "label": "Debug Terminal",
+        "action": "Fix the final statement",
+        "model": "vault",
+        "questions": [
+          "q047",
+          "q048",
+          "q107",
+          "q108"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m09_record_vault",
+    "number": 9,
+    "title": "Record Vault",
+    "topic": "databases",
+    "zone": "Data Archive",
+    "difficulty": "Advanced",
+    "briefing": [
+      "The archive terminal will only release the override key to an exact SQL query.",
+      "Inspect the table, choose a suitable primary key and write SELECT statements that return the right records.",
+      "Take care with WHERE, ORDER BY, AND and OR."
+    ],
+    "objectives": [
+      "Identify fields, records, data types and primary keys.",
+      "Write single-table SQL queries.",
+      "Predict the output of SELECT statements."
+    ],
+    "drone_count": 5,
+    "stations": [
+      {
+        "id": "m09_s1",
+        "label": "Schema Desk",
+        "action": "Define the table",
+        "model": "console",
+        "questions": [
+          "q049",
+          "q050",
+          "q109",
+          "q110"
+        ]
+      },
+      {
+        "id": "m09_s2",
+        "label": "Query Terminal",
+        "action": "Retrieve the override record",
+        "model": "relay",
+        "questions": [
+          "q051",
+          "q052",
+          "q111",
+          "q112"
+        ]
+      },
+      {
+        "id": "m09_s3",
+        "label": "Archive Lock",
+        "action": "Sort and count records",
+        "model": "vault",
+        "questions": [
+          "q053",
+          "q054",
+          "q113",
+          "q114"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m10_logic_shield",
+    "number": 10,
+    "title": "Logic Shield",
+    "topic": "boolean_logic",
+    "zone": "Shield Control Room",
+    "difficulty": "Advanced",
+    "briefing": [
+      "The facility shield is controlled by a corrupted logic circuit.",
+      "Identify the gates, complete truth tables and write the Boolean expression that opens the final door.",
+      "This is the last system under siege. Restore it carefully."
+    ],
+    "objectives": [
+      "Recognise NOT, AND, OR, NAND, NOR and XOR gates.",
+      "Complete truth tables from expressions and circuits.",
+      "Write logic expressions from truth tables."
+    ],
+    "drone_count": 6,
+    "stations": [
+      {
+        "id": "m10_s1",
+        "label": "Gate Identifier",
+        "action": "Identify the logic gates",
+        "model": "console",
+        "questions": [
+          "q055",
+          "q056",
+          "q115",
+          "q116"
+        ]
+      },
+      {
+        "id": "m10_s2",
+        "label": "Truth Table Console",
+        "action": "Complete the shield truth table",
+        "model": "relay",
+        "questions": [
+          "q057",
+          "q058",
+          "q117",
+          "q118"
+        ]
+      },
+      {
+        "id": "m10_s3",
+        "label": "Expression Lock",
+        "action": "Write the final expression",
+        "model": "vault",
+        "questions": [
+          "q059",
+          "q060",
+          "q119",
+          "q120"
+        ]
+      }
+    ]
+  }
+]

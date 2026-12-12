@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "titre": "24 situations d'evaluation par competences - classe de 20 eleves",
+  "remarque": "Chaque situation entraine une decision professionnelle. Une seule option est optimalement juste ; les trois autres sont des pieges pedagogiques frequents, avec un feedback formatif explicite. L'ordre des questions et des reponses est melange a chaque partie.",
+  "situations": [
+    {
+      "id": "S01",
+      "titre": "AVANT LA SEQUENCE",
+      "bloom": "memoriser",
+      "competences": ["P5", "C3"],
+      "evaluation": "diagnostique",
+      "principe": "observable",
+      "eleve": 4,
+      "contexte": "Malik hesite encore sur le sens des fractions. La sequence commence demain.",
+      "question": "Quel dispositif choisissez-vous en premier ?",
+      "options": [
+        {"texte": "Un QCM court, non note, pour repérer les prérequis", "correct": true, "feedback": "Oui : le diagnostic repère les acquis AVANT l'enseignement, sans sanction."},
+        {"texte": "Une interrogation notée pour classer les élèves", "correct": false, "feedback": "Noter un acquis non encore enseigné ne dit rien du potentiel de l'élève."},
+        {"texte": "Attendre la fin de séquence pour corriger", "correct": false, "feedback": "Trop tard : un diagnostic sert à réguler la séquence, pas à la clore."},
+        {"texte": "Demander à Malik de relire seul sa leçon", "correct": false, "feedback": "Ce n'est pas une évaluation : aucun retour d'information n'est recueilli."}
+      ],
+      "explication": "L'évaluation diagnostique a une fonction de prévention : elle situe les prérequis et permet d'adapter l'enseignement dès le départ.",
+      "source": "Eduscol — L'évaluation en classe au service de l'apprentissage"
+    },
+    {
+      "id": "S02",
+      "titre": "L'OBJECTIF D'EVALUATION",
+      "bloom": "evaluer",
+      "competences": ["P5", "P3"],
+      "evaluation": "formative",
+      "principe": "observable",
+      "eleve": 5,
+      "contexte": "Chloé répond juste, mais sans jamais expliquer pourquoi.",
+      "question": "Quel verbe formule le mieux l'objectif visé ?",
+      "options": [
+        {"texte": "Rappeler la définition", "correct": false, "feedback": "« Rappeler » relève de Mémoriser : Chloé sait déjà réciter la leçon."},
+        {"texte": "Justifier la pertinence d'une réponse", "correct": true, "feedback": "Bravo : « justifier » est un verbe de Évaluer, et l'objectif devient observable."},
+        {"texte": "Recopier la solution du professeur", "correct": false, "feedback": "Recopier ne produit aucune trace de raisonnement évaluable."},
+        {"texte": "Cocher la bonne case", "correct": false, "feedback": "Cocher mesure la reconnaissance, pas la capacité à argumenter."}
+      ],
+      "explication": "Le verbe de l'objectif détermine le niveau de Bloom et donc la tâche à proposer. « Justifier » exige des critères et un jugement argumenté.",
+      "source": "Anderson & Krathwohl (2001) — taxonomie révisée"
+    },
+    {
+      "id": "S03",
+      "titre": "CRITERE OBSERVABLE",
+      "bloom": "analyser",
+      "competences": ["P5", "C3"],
+      "evaluation": "formative",
+      "principe": "observable",
+      "eleve": 9,
+      "contexte": "Amina rend une production orale. Vous devez construire une grille de critères.",
+      "question": "Quel indicateur est réellement observable ?",
+      "options": [
+        {"texte": "« Bien comprendre la leçon »", "correct": false, "feedback": "État interne non observable : on ne peut pas le constater dans le travail."},
+        {"texte": "« Utiliser au moins deux exemples cohérents »", "correct": true, "feedback": "Oui : on peut compter et juger la cohérence des exemples dans la production."},
+        {"texte": "« Être motivée »", "correct": false, "feedback": "La motivation n'est pas un critère de maîtrise de la compétence ciblée."},
+        {"texte": "« Avoir de bonnes idées »", "correct": false, "feedback": "Jugement vague : « bonne » n'est pas défini, donc non fiable."}
+      ],
+      "explication": "Un indicateur de réussite décrit un comportement ou un produit observable. C'est la condition d'une évaluation fiable et partageable avec les élèves.",
+      "source": "Eduscol — L'évaluation en classe au service de l'apprentissage"
+    },
+    {
+      "id": "S04",
+      "titre": "LE FEEDBACK",
+      "bloom": "evaluer",
+      "competences": ["P5"],
+      "evaluation": "formative",
+      "principe": "feedback",
+      "eleve": 1,
+      "contexte": "Léa a une démarche correcte mais une erreur à l'étape 3.",
+      "question": "Quel retour lui donnez-vous en priorité ?",
+      "options": [
+        {"texte": "« 12/20. »", "correct": false, "feedback": "Une note seule n'indique ni ce qui est réussi ni la piste d'amélioration."},
+        {"texte": "« Ta démarche est juste ; regarde l'étape 3 : pourquoi ce passage ? »", "correct": true, "feedback": "Parfait : le feedback nomme le réussi et pose une question qui déclenche la régulation."},
+        {"texte": "« Tu n'as pas compris. »", "correct": false, "feedback": "Un jugement global décourage et ne donne aucune information exploitable."},
+        {"texte": "« Compare-toi à la moyenne de la classe. »", "correct": false, "feedback": "La comparaison entre élèves ne régule pas l'apprentissage de Léa."}
+      ],
+      "explication": "Le feedback formatif porte sur l'écart entre le produit et l'objectif, et ouvre une action possible. Il est distinct de la notation.",
+      "source": "Scriven (1967) ; Bloom, Hastings & Madaus (1971)"
+    },
+    {
+      "id": "S05",
+      "titre": "INTERPRETER LES RESULTATS",
+      "bloom": "analyser",
+      "competences": ["P5", "C3"],
+      "evaluation": "sommative",
+      "principe": "observable",
+      "eleve": 12,
+      "contexte": "Rayan réussit les exercices d'entraînement mais échoue au transfert.",
+      "question": "Quelle interprétation est la plus juste ?",
+      "options": [
+        {"texte": "« Il est faible, il faut redoubler. »", "correct": false, "feedback": "Un résultat global masque la compétence déjà acquise : interprétation trop grossière."},
+        {"texte": "« Les acquis procéduraux sont là, le transfert reste à consolider. »", "correct": true, "feedback": "Exact : on distingue les niveaux de maîtrise pour cibler la remédiation."},
+        {"texte": "« Il a de la chance aux exercices. »", "correct": false, "feedback": "Attribuer la réussite au hasard empêche toute action pédagogique."},
+        {"texte": "« Il faut supprimer les exercices d'application. »", "correct": false, "feedback": "Au contraire, il faut créer des ponts vers des situations de transfert."}
+      ],
+      "explication": "Analyser les résultats inconsistent à repérer ce qui est acquis et ce qui ne l'est pas encore, puis à décider de la suite : c'est le cœur de l'évaluation par compétences.",
+      "source": "Eduscol — L'évaluation en classe au service de l'apprentissage"
+    },
+    {
+      "id": "S06",
+      "titre": "UN ETAYAGE ADAPTE",
+      "bloom": "appliquer",
+      "competences": ["P3", "C4"],
+      "evaluation": "formative",
+      "principe": "feedback",
+      "eleve": 6,
+      "contexte": "Noah, timide, ne sait pas par où commencer l'exercice.",
+      "question": "Quel étayage mettez-vous en œuvre ?",
+      "options": [
+        {"texte": "Donner la réponse pour qu'il avance", "correct": false, "feedback": "Donner la réponse supprime l'apprentissage et la trace d'évaluation."},
+        {"texte": "Proposer une première étape résolue et un modèle", "correct": true, "feedback": "Oui : un étayage temporaire rend la tâche accessible sans la faire à sa place."},
+        {"texte": "Le laisser chercher seul jusqu'à la fin du cours", "correct": false, "feedback": "L'absence d'aide n'est pas de la différenciation : elle augmente l'écart."},
+        {"texte": "Le placer avec les plus avancés, sans outil", "correct": false, "feedback": "Le groupe peut aider, mais sans outil adapté la difficulté reste entière."}
+      ],
+      "explication": "La différenciation agit sur les supports et les étapes, pas sur l'exigence finale. L'étayage est retiré progressivement.",
+      "source": "Référentiel de compétences — P3 et C4"
+    },
+    {
+      "id": "S07",
+      "titre": "EQUITE DANS LA NOTE",
+      "bloom": "appliquer",
+      "competences": ["C4", "P5"],
+      "evaluation": "sommative",
+      "principe": "equite",
+      "eleve": 15,
+      "contexte": "Nour, allophone, maîtrise le concept mais écrit avec difficulté la consigne.",
+      "question": "Quel aménagement préserve l'équité ?",
+      "options": [
+        {"texte": "Lui accorder des points supplémentaires", "correct": false, "feedback": "Les points « cadeau » rendent la note incomparable : ce n'est pas de l'équité."},
+        {"texte": "Lire la consigne et évaluer une réponse orale sur le même critère", "correct": true, "feedback": "Oui : on lève l'obstacle étranger à la compétence, l'exigence reste identique."},
+        {"texte": "Noter plus sévèrement pour compenser", "correct": false, "feedback": "C'est une double peine qui transforme l'évaluation en sanction."},
+        {"texte": "L'exclure de l'évaluation", "correct": false, "feedback": "Priver l'élève d'évaluation l'empêche de faire valoir ses acquis."}
+      ],
+      "explication": "Évaluer équitablement, c'est mesurer la compétence cible et non des compétences périphériques comme la maîtrise de la langue de scolarisation.",
+      "source": "Eduscol — Socle commun et évaluation"
+    },
+    {
+      "id": "S08",
+      "titre": "ALIGNEMENT CONSTRUCTIF",
+      "bloom": "creer",
+      "competences": ["P3", "P5"],
+      "evaluation": "formative",
+      "principe": "observable",
+      "eleve": 8,
+      "contexte": "Vous conceivez une évaluation sur la chaîne d'énergie pour Lucas.",
+      "question": "Quel trio objectif / tâche / critère est cohérent ?",
+      "options": [
+        {"texte": "Nommer / rédiger un essai / style littéraire", "correct": false, "feedback": "L'objectif, la tâche et le critère ne mesurent pas la même chose."},
+        {"texte": "Expliquer une conversion / annoter un schéma / exactitude des flèches", "correct": true, "feedback": "Parfait : la tâche et le critère sont au service de l'objectif. C'est l'alignement."},
+        {"texte": "Créer / QCM de définitions / orthographe", "correct": false, "feedback": "Un QCM de rappel ne permet pas d'évaluer la création."},
+        {"texte": "Mémoriser / projet libre / créativité", "correct": false, "feedback": "La créativité n'est pas un indicateur de mémorisation."}
+      ],
+      "explication": "L'alignement constructif (Biggs) exige que les objectifs, les tâches et les critères d'évaluation soient cohérents entre eux.",
+      "source": "Biggs (1996) — constructive alignment"
+    },
+    {
+      "id": "S09",
+      "titre": "ECHELLE DE MAITRISE",
+      "bloom": "memoriser",
+      "competences": ["P5"],
+      "evaluation": "sommative",
+      "principe": "observable",
+      "eleve": 2,
+      "contexte": "Vous renseignez le livret scolaire d'Adam en fin de cycle.",
+      "question": "Quelle est l'échelle à 4 niveaux du socle commun ?",
+      "options": [
+        {"texte": "0 / 5 / 10 / 20", "correct": false, "feedback": "C'est une échelle chiffrée, pas l'échelle de maîtrise du socle."},
+        {"texte": "Insuffisante / fragile / satisfaisante / très bonne maîtrise", "correct": true, "feedback": "Correct : c'est l'échelle officielle à 4 échelons utilisée pour le socle commun."},
+        {"texte": "Rouge / orange / vert / bleu", "correct": false, "feedback": "Les couleurs ne sont pas une échelle de référence validée."},
+        {"texte": "Débutant / intermédiaire / avancé / expert", "correct": false, "feedback": "Terminologie proche mais non conforme aux textes officiels."}
+      ],
+      "explication": "La maîtrise du socle commun s'apprécie sur une échelle de quatre niveaux : maîtrise insuffisante, fragile, satisfaisante, très bonne maîtrise.",
+      "source": "Eduscol — Évaluer la maîtrise du socle commun"
+    },
+    {
+      "id": "S10",
+      "titre": "METACOGNITION",
+      "bloom": "creer",
+      "competences": ["P5", "C14"],
+      "evaluation": "formative",
+      "principe": "metacognition",
+      "eleve": 14,
+      "contexte": "Théo surestime sa maîtrise avant l'interrogation.",
+      "question": "Quel outil développe le mieux sa connaissance de soi ?",
+      "options": [
+        {"texte": "Grille d'auto-évaluation avec exemples + verbalisation", "correct": true, "feedback": "Oui : l'élève porte un jugement argumenté sur son propre travail, puis en discute."},
+        {"texte": "Le seul score chiffré affiché", "correct": false, "feedback": "Un chiffre ne dit pas ce qui est acquis ni la stratégie à changer."},
+        {"texte": "Le classement affiché au mur", "correct": false, "feedback": "Le classement déplace l'attention vers la comparaison sociale."},
+        {"texte": "Une correction sans explication", "correct": false, "feedback": "Sans explicitation, l'élève ne peut pas réguler sa propre démarche."}
+      ],
+      "explication": "L'auto-évaluation et la verbalisation sont des leviers de métacognition : l'élève apprend à porter un regard critique sur ses apprentissages.",
+      "source": "Eduscol — Socle commun, compétence « apprendre à apprendre »"
+    },
+    {
+      "id": "S11",
+      "titre": "FORMATIF OU SOMMATIF ?",
+      "bloom": "comprendre",
+      "competences": ["P5"],
+      "evaluation": "sommative",
+      "principe": "feedback",
+      "eleve": 18,
+      "contexte": "Youssef demande : « À quoi sert de noter si on ne recommence jamais ? »",
+      "question": "Quelle réponse est pédagogiquement juste ?",
+      "options": [
+        {"texte": "« La note sert à classer, c'est tout. »", "correct": false, "feedback": "Réduction de l'évaluation à la certification : elle ignore la régulation."},
+        {"texte": "« Elle atteste à un moment donné et doit éclairer la suite. »", "correct": true, "feedback": "Exact : une évaluation sommative peut nourrir la remédiation suivante."},
+        {"texte": "« Tu as raison : on ne notera plus jamais. »", "correct": false, "feedback": "Supprimer toute attestation ne répond pas au besoin de bilan et d'orientation."},
+        {"texte": "« C'est le programme, ne pose pas de question. »", "correct": false, "feedback": "La question de l'élève est légitime : elle porte sur le sens même de l'évaluation."}
+      ],
+      "explication": "Les trois fonctions (diagnostique, formative, sommative) sont complémentaires. Une note de fin de séquence atteste, mais elle doit aussi orienter la suite.",
+      "source": "Scriven (1967) ; Bloom et al. (1971)"
+    },
+    {
+      "id": "S12",
+      "titre": "LE NIVEAU DE BLOOM",
+      "bloom": "comprendre",
+      "competences": ["P3", "P1"],
+      "evaluation": "formative",
+      "principe": "observable",
+      "eleve": 20,
+      "contexte": "Gabriel doit expliquer le trajet d'une information dans un réseau.",
+      "question": "Quel verbe correspond au niveau « Comprendre » ?",
+      "options": [
+        {"texte": "Réciter la liste des composants", "correct": false, "feedback": "« Réciter » relève de Mémoriser, premier niveau de la taxonomie."},
+        {"texte": "Expliquer le trajet avec ses propres mots", "correct": true, "feedback": "Oui : « expliquer » est le verbe emblématique du niveau Comprendre."},
+        {"texte": "Inventorier les câbles du réseau", "correct": false, "feedback": "Inventorier est une identification : niveau Mémoriser."},
+        {"texte": "Concevoir un nouveau réseau", "correct": false, "feedback": "« Concevoir » relève de Créer, le niveau le plus élevé."}
+      ],
+      "explication": "La taxonomie révisée classe six processus cognitifs. Choisir le verbe juste permet de construire une évaluation alignée sur l'objectif.",
+      "source": "Anderson & Krathwohl (2001) — taxonomie révisée"
+    },
+    {
+      "id": "S13",
+      "titre": "FEEDBACK ENTRE PAIRS",
+      "bloom": "analyser",
+      "competences": ["P5", "C3"],
+      "evaluation": "formative",
+      "principe": "feedback",
+      "eleve": 3,
+      "contexte": "Inès corrige le travail de Samir et lui dit : « C'est pas terrible. »",
+      "question": "Quel commentaire lui proposez-vous ?",
+      "options": [
+        {"texte": "« Relis tout, c'est encore confus. »", "correct": false, "feedback": "Ce jugement global ne dit ni ce qui est réussi ni quoi changer."},
+        {"texte": "« Tu as 9/20, il faut faire mieux. »", "correct": false, "feedback": "La note seule ne déclenche aucune régulation précise."},
+        {"texte": "« Deux idées sont claires ; l'étape 2 manque d'un exemple. »", "correct": true, "feedback": "Oui : le retour nomme le réussi et donne une piste précise."},
+        {"texte": "« Compare-toi à Inès. »", "correct": false, "feedback": "La comparaison entre élèves détourne l'attention de l'objectif."}
+      ],
+      "explication": "Un feedback entre pairs porte sur des critères connus, jamais sur la valeur de la personne.",
+      "source": "Eduscol — L'évaluation en classe au service de l'apprentissage"
+    },
+    {
+      "id": "S14",
+      "titre": "CRITÈRE OU PRÉFÉRENCE",
+      "bloom": "evaluer",
+      "competences": ["P5"],
+      "evaluation": "formative",
+      "principe": "observable",
+      "eleve": 11,
+      "contexte": "Un collègue propose le critère « bien rédigé » dans une grille.",
+      "question": "Que changeriez-vous ?",
+      "options": [
+        {"texte": "« Respecte les trois critères annoncés »", "correct": true, "feedback": "Exact : le critère devient observable et partageable."},
+        {"texte": "« Laissez le libre arbitre du correcteur »", "correct": false, "feedback": "Sans critère, deux correcteurs ne portent pas le même jugement."},
+        {"texte": "« Ajoutez une appréciation générale »", "correct": false, "feedback": "Une appréciation vague ne rend pas le critère mesurable."},
+        {"texte": "« Supprimez la grille »", "correct": false, "feedback": "Supprimer l'outil ne règle pas le manque de précision."}
+      ],
+      "explication": "Un critère décrit un fait observable, pas une préférence esthétique ou un avis global.",
+      "source": "Biggs (1996) — constructive alignment"
+    },
+    {
+      "id": "S15",
+      "titre": "ERREUR À DIAGNOSTIQUER",
+      "bloom": "analyser",
+      "competences": ["P5", "C3"],
+      "evaluation": "diagnostique",
+      "principe": "observable",
+      "eleve": 7,
+      "contexte": "Léo calcule l'aire d'un rectangle en additionnant ses côtés.",
+      "question": "Quel diagnostic portez-vous ?",
+      "options": [
+        {"texte": "« Il ne travaille pas assez. »", "correct": false, "feedback": "C'est un jugement moral, pas une analyse de l'erreur."},
+        {"texte": "« Il a oublié la formule, rien de plus. »", "correct": false, "feedback": "L'erreur révèle une confusion entre longueur et surface."},
+        {"texte": "« Il faut lui donner la réponse. »", "correct": false, "feedback": "Donner la réponse masque la représentation à reconstruire."},
+        {"texte": "« Il confond longueur et surface : un prérequis à revoir. »", "correct": true, "feedback": "Oui : l'erreur révèle une conception, pas un manque de volonté."}
+      ],
+      "explication": "Une erreur est une information : elle indique la représentation à consolider avant la séquence.",
+      "source": "Eduscol — L'évaluation diagnostique"
+    },
+    {
+      "id": "S16",
+      "titre": "COMPÉTENCES ET MOYENNE",
+      "bloom": "evaluer",
+      "competences": ["P5"],
+      "evaluation": "sommative",
+      "principe": "equite",
+      "eleve": 16,
+      "contexte": "Un collègue veut remplacer cinq compétences par une note unique sur 20.",
+      "question": "Quel est le risque principal ?",
+      "options": [
+        {"texte": "« Aucun : c'est plus simple pour les parents. »", "correct": false, "feedback": "La simplicité ne compense pas la perte d'information."},
+        {"texte": "« La moyenne masque les acquis et les besoins précis. »", "correct": true, "feedback": "Exact : on perd la trace des compétences acquises et de celles à travailler."},
+        {"texte": "« Les élèves préfèrent toujours une note. »", "correct": false, "feedback": "Une préférence supposée ne justifie pas un choix pédagogique."},
+        {"texte": "« Cela rend l'évaluation plus rapide. »", "correct": false, "feedback": "Le gain de temps ne doit pas effacer la fonction formative du bilan."}
+      ],
+      "explication": "L'évaluation par compétences conserve plusieurs profils : une moyenne unique les écrase.",
+      "source": "Eduscol — Socle commun et évaluation"
+    },
+    {
+      "id": "S17",
+      "titre": "CONSIGNE ACCESSIBLE",
+      "bloom": "comprendre",
+      "competences": ["P4", "C4"],
+      "evaluation": "formative",
+      "principe": "equite",
+      "eleve": 19,
+      "contexte": "La consigne comporte trois phrases longues. Manon la relit sans la comprendre.",
+      "question": "Que faites-vous d'abord ?",
+      "options": [
+        {"texte": "« Vous lisez plus lentement la même consigne. »", "correct": false, "feedback": "Répéter ne lève pas l'obstacle de compréhension."},
+        {"texte": "« Vous donnez la réponse de l'exercice précédent. »", "correct": false, "feedback": "Cela ne rend pas la consigne actuelle plus claire."},
+        {"texte": "« Vous découpez la consigne en étapes avec un exemple. »", "correct": true, "feedback": "Oui : vous levez l'obstacle sans baisser l'exigence."},
+        {"texte": "« Vous passez à un autre exercice. »", "correct": false, "feedback": "Éviter la difficulté ne favorise pas l'apprentissage."}
+      ],
+      "explication": "L'accessibilité de la consigne ne doit pas modifier le niveau de la compétence évaluée.",
+      "source": "Eduscol — Socle commun et évaluation"
+    },
+    {
+      "id": "S18",
+      "titre": "AUTO-ÉVALUATION",
+      "bloom": "evaluer",
+      "competences": ["P5", "C14"],
+      "evaluation": "formative",
+      "principe": "metacognition",
+      "eleve": 13,
+      "contexte": "Nina coche « j'ai tout réussi » sans regarder sa production.",
+      "question": "Quel dispositif la fait progresser ?",
+      "options": [
+        {"texte": "« Une grille avec exemples et un échange bref. »", "correct": true, "feedback": "Parfait : elle appuie son jugement sur des preuves, puis le verbalise."},
+        {"texte": "« Un score affiché au tableau. »", "correct": false, "feedback": "Un chiffre public déplace l'attention vers la comparaison."},
+        {"texte": "« Une correction faite par le professeur seul. »", "correct": false, "feedback": "L'élève reste passif : il n'exerce pas son jugement."},
+        {"texte": "« Le classement des réussites de la classe. »", "correct": false, "feedback": "Le classement ne développe pas la connaissance de soi."}
+      ],
+      "explication": "La métacognition se développe quand l'élève justifie son jugement sur des preuves.",
+      "source": "Eduscol — Socle commun, compétence « apprendre à apprendre »"
+    },
+    {
+      "id": "S19",
+      "titre": "TRAJECTOIRE DE MAÎTRISE",
+      "bloom": "analyser",
+      "competences": ["P5"],
+      "evaluation": "sommative",
+      "principe": "observable",
+      "eleve": 10,
+      "contexte": "En trois évaluations, Sarah passe de « fragile » à « satisfaisant ».",
+      "question": "Que faut-il consigner ?",
+      "options": [
+        {"texte": "« Seule la dernière note. »", "correct": false, "feedback": "On perd alors la trace du chemin parcouru."},
+        {"texte": "« Un avis global : elle est douée. »", "correct": false, "feedback": "Un compliment ne décrit pas un niveau de maîtrise."},
+        {"texte": "« La moyenne des trois notations. »", "correct": false, "feedback": "La moyenne efface la progression observée."},
+        {"texte": "« Les niveaux obtenus et les preuves de l'évolution. »", "correct": true, "feedback": "Oui : la trajectoire rend visible le progrès et le reste à consolider."}
+      ],
+      "explication": "Suivre les niveaux dans le temps donne du sens à l'évaluation sommative.",
+      "source": "Eduscol — Évaluer la maîtrise du socle commun"
+    },
+    {
+      "id": "S20",
+      "titre": "LE VERBE COMPARER",
+      "bloom": "analyser",
+      "competences": ["P3", "P1"],
+      "evaluation": "formative",
+      "principe": "observable",
+      "eleve": 17,
+      "contexte": "L'objectif est : « Comparer deux méthodes de calcul en justifiant ».",
+      "question": "Quel niveau de Bloom vise ce verbe ?",
+      "options": [
+        {"texte": "« Mémoriser, car il faut connaître les méthodes. »", "correct": false, "feedback": "Connaître est nécessaire, mais comparer va plus loin."},
+        {"texte": "« Analyser, car il faut distinguer et relier des critères. »", "correct": true, "feedback": "Exact : comparer suppose d'identifier des différences et de les justifier."},
+        {"texte": "« Comprendre, car il faut expliquer. »", "correct": false, "feedback": "Expliquer ne suffit pas : ici on met en relation deux méthodes."},
+        {"texte": "« Créer, car on produit une réponse. »", "correct": false, "feedback": "Répondre ne signifie pas créer un objet nouveau."}
+      ],
+      "explication": "Le verbe de l'objectif détermine le niveau cognitif et la tâche attendue.",
+      "source": "Anderson & Krathwohl (2001) — taxonomie révisée"
+    },
+    {
+      "id": "S21",
+      "titre": "ÉVALUER SANS NOTER",
+      "bloom": "appliquer",
+      "competences": ["P5"],
+      "evaluation": "formative",
+      "principe": "feedback",
+      "eleve": 5,
+      "contexte": "Vous voulez un retour rapide avant la fin du cours.",
+      "question": "Quel outil choisissez-vous ?",
+      "options": [
+        {"texte": "« Une interrogation notée et classée. »", "correct": false, "feedback": "Le classement n'aide pas l'élève à réguler."},
+        {"texte": "« Une note chiffrée sans commentaire. »", "correct": false, "feedback": "Sans commentaire, la trace n'est pas exploitable."},
+        {"texte": "« Une mini-grille avec un conseil par élève. »", "correct": true, "feedback": "Oui : la trace est courte, critériée et directement utilisable."},
+        {"texte": "« Aucun retour pour ne pas influencer. »", "correct": false, "feedback": "Le formatif a précisément pour rôle d'éclairer la suite."}
+      ],
+      "explication": "Le formatif privilégie des traces rapides et exploitables plutôt qu'une sanction.",
+      "source": "Scriven (1967) ; Bloom et al. (1971)"
+    },
+    {
+      "id": "S22",
+      "titre": "TRANSCRIRE DANS LE LIVRET",
+      "bloom": "comprendre",
+      "competences": ["P5", "C12"],
+      "evaluation": "sommative",
+      "principe": "observable",
+      "eleve": 12,
+      "contexte": "Vous devez renseigner le livret scolaire d'Émilie.",
+      "question": "Quelle transcription est conforme ?",
+      "options": [
+        {"texte": "« Un niveau du socle et une preuve observée. »", "correct": true, "feedback": "Correct : le livret relie le niveau à une production identifiable."},
+        {"texte": "« Une note sur 20 et un classement. »", "correct": false, "feedback": "Le livret n'utilise pas l'échelle chiffrée comme référence."},
+        {"texte": "« Une appréciation libre sans critère. »", "correct": false, "feedback": "Sans critère, l'information n'est pas fiable."},
+        {"texte": "« Le nombre de points perdus. »", "correct": false, "feedback": "Compter des points ne décrit pas un niveau de maîtrise."}
+      ],
+      "explication": "Le livret scolaire utilise les niveaux du socle et s'appuie sur des preuves.",
+      "source": "Eduscol — LSU et évaluer la maîtrise du socle commun"
+    },
+    {
+      "id": "S23",
+      "titre": "ANALYSER SA PRATIQUE",
+      "bloom": "evaluer",
+      "competences": ["C14", "P5"],
+      "evaluation": "formative",
+      "principe": "metacognition",
+      "eleve": 9,
+      "contexte": "Après la séquence, la moitié de la classe n'a pas atteint l'objectif.",
+      "question": "Que faites-vous en priorité ?",
+      "options": [
+        {"texte": "« Vous accusez la classe. »", "correct": false, "feedback": "Ce n'est pas une analyse : aucune piste d'action n'en découle."},
+        {"texte": "« Vous refaites exactement la même séquence. »", "correct": false, "feedback": "Sans ajustement, le même échec se reproduira."},
+        {"texte": "« Vous notez plus sévèrement. »", "correct": false, "feedback": "Durcir la note ne modifie pas l'enseignement."},
+        {"texte": "« Vous observez vos consignes et ajustez l'étayage. »", "correct": true, "feedback": "Oui : vous interrogez votre pratique à partir des traces recueillies."}
+      ],
+      "explication": "Le développement professionnel part de l'analyse des effets de son enseignement.",
+      "source": "Référentiel de compétences — C14"
+    },
+    {
+      "id": "S24",
+      "titre": "VÉRIFIER LE TRANSFERT",
+      "bloom": "creer",
+      "competences": ["P3", "P5"],
+      "evaluation": "sommative",
+      "principe": "observable",
+      "eleve": 18,
+      "contexte": "Karim réussit les exercices mais ne retrouve pas la méthode dans un texte neuf.",
+      "question": "Quelle tâche proposez-vous ?",
+      "options": [
+        {"texte": "« Les mêmes exercices, encore trois fois. »", "correct": false, "feedback": "La répétition ne teste pas le transfert."},
+        {"texte": "« Une situation inédite avec les mêmes critères. »", "correct": true, "feedback": "Parfait : on change le contexte sans changer ce qui est évalué."},
+        {"texte": "« Une note finale unique. »", "correct": false, "feedback": "Une note ne dit pas si le transfert est acquis."},
+        {"texte": "« Une correction commentée par le professeur. »", "correct": false, "feedback": "La correction accompagne, mais elle ne mesure pas le transfert."}
+      ],
+      "explication": "Pour évaluer le transfert, on change le contexte mais on garde l'objectif et les critères.",
+      "source": "Biggs (1996) — constructive alignment"
+    }
+  ]
+}

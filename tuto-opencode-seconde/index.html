@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode — Le tuto niveau Seconde</title>
+<meta name="description" content="Un guide simple et illustré pour découvrir OpenCode, l'assistant de programmation, au lycée.">
+<style>
+  :root{
+    --bg:#f5f8fc;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --muted:#526179;
+    --line:#e3e9f2;
+    --blue:#2563eb;
+    --sky:#38bdf8;
+    --mint:#0ea47a;
+    --amber:#d97706;
+    --rose:#be4256;
+    --shadow:0 12px 36px rgba(15,23,42,.07);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:96px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    font-size:16.5px; line-height:1.72;
+  }
+  a{color:var(--blue); text-decoration-thickness:2px; text-underline-offset:3px}
+  img{max-width:100%; display:block; height:auto}
+
+  /* Barre de progression */
+  #progress{position:fixed; top:0; left:0; height:4px; width:0; z-index:100;
+    background:linear-gradient(90deg,var(--sky),var(--blue),var(--mint)); transition:width .12s linear}
+
+  /* En-tête */
+  header.topbar{
+    position:sticky; top:0; z-index:90; background:rgba(255,255,255,.93);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{max-width:1200px; margin:auto; padding:12px 24px; display:flex; align-items:center; gap:14px}
+  .logo{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:none;
+    background:linear-gradient(135deg,var(--blue),#7c3aed); color:#fff; font-weight:800; letter-spacing:-.5px;
+    box-shadow:0 6px 16px rgba(37,99,235,.28)}
+  .brand{font-weight:750; font-size:1.05rem; line-height:1.2}
+  .brand small{display:block; font-weight:500; color:var(--muted); font-size:.78rem}
+  .topbar-spacer{flex:1}
+  .pill{display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px;
+    background:#eef4ff; color:var(--blue); font-size:.8rem; font-weight:700; white-space:nowrap}
+  .pill.mint{background:#e8f8f2; color:var(--mint)}
+
+  /* Hero */
+  .hero{max-width:1200px; margin:0 auto; padding:44px 24px 12px}
+  .hero-card{position:relative; overflow:hidden; border-radius:28px; background:#0f172a; color:#fff;
+    box-shadow:0 24px 60px rgba(15,23,42,.22)}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; align-items:center}
+  .hero-text{padding:46px 48px}
+  .hero-kicker{display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(56,189,248,.16);
+    color:#7dd3fc; font-weight:750; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase}
+  .hero h1{font-size:clamp(2rem,4.2vw,3.15rem); line-height:1.1; letter-spacing:-.035em; margin:18px 0 14px}
+  .hero h1 em{font-style:normal; color:#7dd3fc}
+  .hero p{margin:0 0 24px; color:#cbd5e1; font-size:1.08rem; max-width:46ch}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{display:inline-block; padding:12px 20px; border-radius:12px; font-weight:750; text-decoration:none;
+    background:#fff; color:#0f172a; border:2px solid #fff; transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 20px rgba(0,0,0,.2)}
+  .btn.ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.45)}
+  .hero-art{background:#0b1220; align-self:stretch; display:grid; place-items:center; overflow:hidden}
+  .hero-art img{width:100%; height:100%; object-fit:cover}
+
+  /* Mise en page */
+  .wrap{max-width:1200px; margin:0 auto; padding:28px 24px 80px; display:grid;
+    grid-template-columns:236px minmax(0,1fr); gap:40px; align-items:start}
+  nav.sommaire{position:sticky; top:88px; background:var(--card); border:1px solid var(--line);
+    border-radius:18px; padding:20px 18px; box-shadow:var(--shadow)}
+  .sommaire h2{font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:0 0 12px}
+  .sommaire ol{list-style:none; margin:0; padding:0; counter-reset:som}
+  .sommaire li{counter-increment:som}
+  .sommaire a{display:flex; gap:10px; align-items:baseline; padding:7px 9px; border-radius:10px;
+    color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; line-height:1.35}
+  .sommaire a::before{content:counter(som); width:20px; height:20px; flex:none; border-radius:7px;
+    background:#eef2f8; color:#60708a; font-size:.7rem; display:grid; place-items:center; font-weight:800}
+  .sommaire a:hover{background:#f2f6fc; color:var(--ink)}
+  .sommaire a.active{background:#eaf1ff; color:var(--blue)}
+  .sommaire a.active::before{background:var(--blue); color:#fff}
+
+  main{min-width:0}
+  section.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:34px 38px; margin-bottom:26px; box-shadow:var(--shadow)}
+  .sec-head{display:flex; align-items:center; gap:14px; margin-bottom:8px}
+  .sec-num{width:42px; height:42px; flex:none; border-radius:14px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#e0edff,#d4f5ee); color:var(--blue); font-weight:850; font-size:1.1rem}
+  h2.sec-title{font-size:1.55rem; letter-spacing:-.02em; line-height:1.25; margin:0}
+  .sec-sub{color:var(--muted); margin:0 0 22px}
+  h3{font-size:1.12rem; margin:26px 0 10px; letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 16px; padding-left:1.35rem}
+  li{margin-bottom:7px}
+  strong{color:#0b2a5b}
+
+  /* Encadrés */
+  .note,.tip,.warn,.danger{border-radius:14px; padding:15px 18px; margin:18px 0; border:1px solid; font-size:.96rem}
+  .note{background:#eff6ff; border-color:#bfdbfe; color:#173b73}
+  .tip{background:#eaf9f3; border-color:#b7e8d6; color:#125c47}
+  .warn{background:#fff8e8; border-color:#f6d99a; color:#7a4a06}
+  .danger{background:#fff1f3; border-color:#f6c5cf; color:#8c2d3e}
+  .note b,.tip b,.warn b,.danger b{display:block; margin-bottom:2px}
+  .note p:last-child,.tip p:last-child,.warn p:last-child,.danger p:last-child{margin-bottom:0}
+
+  /* Images */
+  figure{margin:20px 0}
+  figure img{border-radius:16px; border:1px solid var(--line); background:#0f172a; width:100%}
+  figcaption{font-size:.85rem; color:var(--muted); margin-top:9px; text-align:center; font-style:italic}
+
+  /* Blocs de code */
+  .code{background:#0b1220; border-radius:14px; overflow:hidden; margin:16px 0 20px; border:1px solid #1e293b}
+  .code-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:9px 14px; background:#111c30; color:#94a3b8; font-size:.78rem; font-weight:700; letter-spacing:.03em}
+  .copy{border:1px solid #334155; background:#16233b; color:#cbd5e1; border-radius:8px;
+    padding:4px 10px; font-size:.75rem; font-weight:700; cursor:pointer; font-family:inherit}
+  .copy:hover{background:#223354; color:#fff}
+  .copy.done{background:#0f6b53; border-color:#0f6b53; color:#fff}
+  pre{margin:0; padding:16px 18px; overflow-x:auto; color:#e2e8f0; font-size:.9rem; line-height:1.65;
+    font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace}
+  .k{color:#c084fc}.s{color:#86efac}.c{color:#64748b}.f{color:#7dd3fc}.n{color:#fbbf24}.p{color:#f9a8d4}
+
+  /* Clavier */
+  kbd{display:inline-block; min-width:26px; text-align:center; padding:2px 7px; border-radius:7px;
+    background:#eef2f8; border:1px solid #cbd5e1; border-bottom-width:3px; color:#243149;
+    font-family:inherit; font-size:.82rem; font-weight:750; line-height:1.35}
+  .keys{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0 12px}
+
+  /* Étapes */
+  .steps{counter-reset:st; margin:18px 0}
+  .step{display:flex; gap:16px; padding:0 0 20px; position:relative}
+  .step:not(:last-child)::before{content:""; position:absolute; left:17px; top:38px; bottom:2px;
+    width:2px; background:linear-gradient(#bfdbfe,#e2e8f0)}
+  .step-n{width:36px; height:36px; flex:none; border-radius:11px; display:grid; place-items:center;
+    background:var(--blue); color:#fff; font-weight:850; position:relative; z-index:1}
+  .step-body{padding-top:3px}
+  .step-body h3{margin:0 0 6px; font-size:1.05rem}
+  .step-body p:last-child{margin-bottom:0}
+
+  /* Comparaisons */
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0}
+  .duo>div{border-radius:14px; padding:16px 18px; border:1px solid}
+  .bad{background:#fff5f6; border-color:#f6ccd3}
+  .good{background:#f0fbf6; border-color:#bbe9d5}
+  .duo h4{margin:0 0 8px; font-size:.92rem}
+  .bad h4{color:var(--rose)} .good h4{color:var(--mint)}
+  .duo p{font-size:.92rem; margin:0}
+  .duo code, li code, p code{background:#eef2f8; padding:1px 6px; border-radius:6px;
+    font-family:"Cascadia Code",Consolas,monospace; font-size:.87em; color:#1e3a8a}
+
+  /* Faux écran de terminal (reproduction simplifiée) */
+  .terminal{border-radius:14px; overflow:hidden; background:#0d1526; color:#dbe7f6; margin:18px 0;
+    border:1px solid #22304a; box-shadow:0 18px 40px rgba(15,23,42,.2)}
+  .terminal-bar{display:flex; align-items:center; gap:7px; padding:10px 14px; background:#152136;
+    font-size:.78rem; color:#94a3b8; font-weight:650}
+  .dot{width:10px; height:10px; border-radius:50%}
+  .dot.r{background:#fb7185}.dot.y{background:#fbbf24}.dot.g{background:#34d399}
+  .terminal-title{margin-left:10px}
+  .terminal-body{padding:16px 18px; font-family:"Cascadia Code",Consolas,monospace; font-size:.83rem; line-height:1.85}
+  .t-line{margin-bottom:2px}
+  .t-user{color:#7dd3fc}.t-ai{color:#c4b5fd}.t-ok{color:#6ee7b7}.t-dim{color:#7c8aa5}
+  .t-code{display:block; margin:6px 0 8px 18px; padding:8px 12px; border-left:3px solid #38bdf8;
+    background:#111d31; border-radius:0 8px 8px 0; color:#e2e8f0; white-space:pre-wrap}
+  .t-input{margin-top:12px; padding:9px 12px; border:1px solid #3b82f6; border-radius:9px;
+    background:#0b1c38; color:#fff}
+  .cursor{display:inline-block; width:8px; height:15px; background:#7dd3fc; vertical-align:-2px; animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* Tableau */
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:.93rem}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#f3f7fd; color:#334155; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+
+  /* Grille de vocabulaire */
+  .vocab{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0}
+  .vocab div{background:#f7faff; border:1px solid var(--line); border-radius:13px; padding:14px 16px}
+  .vocab dt{font-weight:800; color:var(--blue); margin-bottom:3px}
+  .vocab dd{margin:0; font-size:.9rem; color:var(--muted)}
+
+  /* Défi */
+  .challenge{background:linear-gradient(135deg,#eef4ff,#eafaf4); border:1px solid #cfe0f5;
+    border-radius:16px; padding:22px 24px; margin:20px 0}
+  .challenge h3{margin-top:0}
+
+  /* Pied de page */
+  footer{max-width:1200px; margin:0 auto; padding:0 24px 60px; text-align:center; color:var(--muted); font-size:.87rem}
+  .top-btn{position:fixed; right:22px; bottom:22px; z-index:80; width:44px; height:44px; border-radius:14px;
+    border:none; background:var(--ink); color:#fff; font-size:1.2rem; cursor:pointer; opacity:0;
+    pointer-events:none; transition:opacity .2s, transform .2s; box-shadow:0 10px 24px rgba(15,23,42,.25)}
+  .top-btn.show{opacity:1; pointer-events:auto}
+  .top-btn:hover{transform:translateY(-3px)}
+
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-art{max-height:260px}
+    .hero-text{padding:34px 28px}
+    .wrap{grid-template-columns:1fr; padding-top:20px}
+    nav.sommaire{position:static; order:-1}
+    .sommaire ol{display:flex; flex-wrap:wrap; gap:6px}
+    .sommaire a{padding:6px 10px}
+    section.card{padding:26px 22px}
+  }
+  @media(max-width:620px){
+    body{font-size:16px}
+    .duo{grid-template-columns:1fr}
+    .topbar-inner{padding:10px 16px}
+    .pill{display:none}
+    .wrap{padding-left:14px; padding-right:14px}
+    .hero{padding:24px 14px 6px}
+    section.card{padding:22px 18px}
+    h2.sec-title{font-size:1.35rem}
+    table{font-size:.86rem}
+  }
+  @media print{
+    #progress,header.topbar,nav.sommaire,.copy,.top-btn,.hero-actions{display:none}
+    body{background:#fff; font-size:11pt}
+    .wrap{display:block; max-width:none; padding:0}
+    section.card{box-shadow:none; break-inside:avoid; margin-bottom:14px; padding:16px}
+    .hero-card{color:#000; background:#fff; box-shadow:none}
+    .hero-text{color:#000}.hero p{color:#333}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">O/C</div>
+    <div class="brand">OpenCode, c'est quoi ?<small>Le tuto illustré — niveau Seconde</small></div>
+    <div class="topbar-spacer"></div>
+    <span class="pill">⏱️ ~ 20 minutes</span>
+    <span class="pill mint">🎯 Débutant</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-card">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="hero-kicker">Guide pas à pas</span>
+        <h1>Programme avec <em>OpenCode</em>,<br>ton assistant de code</h1>
+        <p>Tu as un projet à faire ? Explique-le en français, et OpenCode t'aide à écrire, comprendre et corriger ton programme. Voici comment faire, simplement.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#etape-1">Je commence 🚀</a>
+          <a class="btn ghost" href="#defi">Je vois le défi 🎮</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="images/01-hero.svg" alt="Illustration : un élève travaille sur son ordinateur avec un petit robot assistant qui l'aide à coder.">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="sommaire" aria-label="Sommaire du tutoriel">
+    <h2>Dans ce tuto</h2>
+    <ol>
+      <li><a class="active" href="#cest-quoi">C'est quoi ?</a></li>
+      <li><a href="#etape-1">Installer</a></li>
+      <li><a href="#etape-2">Se connecter</a></li>
+      <li><a href="#etape-3">L'écran</a></li>
+      <li><a href="#etape-4">Bien demander</a></li>
+      <li><a href="#etape-5">Exemple guidé</a></li>
+      <li><a href="#etape-6">Les autorisations</a></li>
+      <li><a href="#etape-7">Vérifier son travail</a></li>
+      <li><a href="#etape-8">Corriger et annuler</a></li>
+      <li><a href="#astuces">Astuces</a></li>
+      <li><a href="#defi">Le mini-défi</a></li>
+      <li><a href="#glossaire">Glossaire</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- 1 -->
+    <section class="card" id="cest-quoi">
+      <div class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">C'est quoi OpenCode ?</h2></div>
+      <p class="sec-sub">La version courte : un outil qui discute avec toi pour t'aider à programmer.</p>
+
+      <p>Imagine un camarade très calé en informatique, assis à côté de toi. Tu lui dis ce que tu veux obtenir, il te propose du code, t'explique pourquoi, et corrige avec toi quand ça ne marche pas. <strong>OpenCode fait ça, mais dans ton ordinateur.</strong></p>
+
+      <figure>
+        <img src="images/02-concept.svg" alt="Illustration : toi, OpenCode, l'intelligence artificielle et ton programme reliés par des flèches.">
+        <figcaption>Schéma simplifié : tu poses une question, OpenCode utilise une IA pour te proposer une réponse et modifier tes fichiers.</figcaption>
+      </figure>
+
+      <div class="note">
+        <b>Le point important</b>
+        OpenCode n'est pas un correcteur automatique qui décide à ta place. C'est toi qui choisis quoi garder. Il peut se tromper : ton rôle reste de comprendre et de vérifier.
+      </div>
+
+      <h3>Ce qu'il peut faire pour toi</h3>
+      <ul>
+        <li>Écrire un programme à partir de ta consigne (en français, pas besoin de parler anglais).</li>
+        <li>T'expliquer une ligne de code que tu ne comprends pas.</li>
+        <li>Trouver pourquoi ton programme affiche une erreur.</li>
+        <li>Améliorer un exercice : ajouter un menu, des couleurs, un score…</li>
+      </ul>
+
+      <h3>Ce qu'il ne fait pas à ta place</h3>
+      <ul>
+        <li>Il ne réfléchit pas à ton projet à ta place : c'est toi qui donnes le but.</li>
+        <li>Il ne garantit pas que le résultat est juste : il faut tester.</li>
+        <li>Il ne doit pas recevoir d'informations personnelles (mot de passe, adresse, numéro de téléphone…).</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="etape-1">
+      <div class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">Étape 1 — Installer OpenCode</h2></div>
+      <p class="sec-sub">Deux chemins possibles. Pour un premier essai, je te conseille le chemin A.</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><div class="step-body">
+          <h3>Vérifie ton matériel</h3>
+          <p>Un ordinateur (Windows, macOS ou Linux), une connexion internet et un navigateur. Compte une dizaine de minutes.</p>
+        </div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-body">
+          <h3>Crée un dossier de travail</h3>
+          <p>Par exemple <code>Mes projets\Mon premier programme</code>. OpenCode travaillera dans ce dossier : tu retrouveras toujours tes fichiers au même endroit.</p>
+        </div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-body">
+          <h3>Choisis ton mode d'installation</h3>
+          <p>Chemins détaillés juste en dessous 👇</p>
+        </div></div>
+      </div>
+
+      <h3>Chemin A — l'application de bureau (le plus simple)</h3>
+      <ol>
+        <li>Va sur <a href="https://opencode.ai/" target="_blank" rel="noopener">opencode.ai</a>.</li>
+        <li>Télécharge la version <strong>Desktop</strong> correspondant à ton ordinateur (Windows, macOS ou Linux).</li>
+        <li>Ouvre le fichier téléchargé, puis installe l'application comme n'importe quel logiciel.</li>
+        <li>Lance OpenCode : l'interface s'ouvre, tu peux passer à l'étape 2.</li>
+      </ol>
+
+      <h3>Chemin B — le terminal (pour les aventuriers)</h3>
+      <p>Le terminal est la petite fenêtre où l'on tape des commandes textuelles. Sur Windows, installe d'abord <strong>Node.js</strong> depuis <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a>, puis tape cette commande :</p>
+
+      <div class="code">
+        <div class="code-head"><span>Terminal — installation</span><button class="copy" type="button">Copier</button></div>
+<pre><code>npm install -g @opencode/cli</code></pre>
+      </div>
+
+      <p>Pour ouvrir OpenCode dans ton dossier de travail :</p>
+      <div class="code">
+        <div class="code-head"><span>Terminal — lancement</span><button class="copy" type="button">Copier</button></div>
+<pre><code>cd "Mon premier programme"
+opencode</code></pre>
+      </div>
+
+      <figure>
+        <img src="images/03-install.svg" alt="Illustration d'une fenêtre de terminal avec une commande et une barre de progression.">
+        <figcaption>À quoi ressemble une installation dans un terminal : tu tapes une commande, puis tu attends la confirmation.</figcaption>
+      </figure>
+
+      <div class="tip">
+        <b>Astuce de débutant</b>
+        Si une commande affiche une erreur, ne panique pas. Copie le message d'erreur et demande à OpenCode : <em>« Explique-moi cette erreur et dis-moi quoi faire. »</em> C'est un excellent exercice.
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="etape-2">
+      <div class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">Étape 2 — Connecter une intelligence artificielle</h2></div>
+      <p class="sec-sub">OpenCode a besoin d'un « moteur » pour répondre. On appelle ça un fournisseur ou un modèle.</p>
+
+      <p>Dans la fenêtre d'OpenCode, tape la commande suivante puis appuie sur <kbd>Entrée</kbd> :</p>
+      <div class="code">
+        <div class="code-head"><span>Dans OpenCode</span><button class="copy" type="button">Copier</button></div>
+<pre><code>/connect</code></pre>
+      </div>
+
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><div class="step-body">
+          <h3>Choisis un fournisseur dans la liste</h3>
+          <p>Plusieurs services existent. Certains proposent un accès gratuit limité, d'autres demandent un compte ou un paiement. Si un adulte peut t'aider à choisir, c'est le bon moment.</p>
+        </div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-body">
+          <h3>Suis les instructions affichées</h3>
+          <p>Soit tu te connectes avec ton navigateur (connexion OAuth), soit tu colles une clé d'accès. Appuie sur <kbd>o</kbd> pour ouvrir le lien affiché, ou sur <kbd>c</kbd> pour copier les informations de connexion.</p>
+        </div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-body">
+          <h3>Vérifie que ça marche</h3>
+          <p>Écris un petit message comme « Bonjour, tu es là ? ». Si OpenCode répond, c'est prêt !</p>
+        </div></div>
+      </div>
+
+      <div class="danger">
+        <b>Confidentialité — à lire deux fois</b>
+        Ne partage jamais un mot de passe ou une clé d'accès avec un camarade, et ne les colle pas dans une discussion OpenCode. Si tu dois utiliser une clé, demande l'accord d'un adulte.
+      </div>
+
+      <p>Pour changer de modèle plus tard, tape <code>/models</code>. Dans le terminal, le raccourci est <kbd>Ctrl</kbd> + <kbd>X</kbd> puis <kbd>M</kbd>.</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="etape-3">
+      <div class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">Étape 3 — Repérer les zones de l'écran</h2></div>
+      <p class="sec-sub">Une fois ouvert, l'écran peut impressionner. Il n'y a pourtant que 4 zones à connaître.</p>
+
+      <figure>
+        <img src="images/04-tui.svg" alt="Reproduction simplifiée de l'interface OpenCode : sessions à gauche, conversation au centre, saisie en bas.">
+        <figcaption>Vue d'ensemble de l'interface dans le terminal (reproduction simplifiée).</figcaption>
+      </figure>
+
+      <div class="terminal" aria-label="Reproduction simplifiée de l'interface d'OpenCode dans un terminal">
+        <div class="terminal-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="terminal-title">opencode — Mon premier programme</span>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line t-dim">① SESSIONS &nbsp;│&nbsp; ② CONVERSATION &nbsp;│&nbsp; ③ MODÈLE / AGENT &nbsp;│&nbsp; ④ SAISIE</div>
+          <div class="t-line t-dim">────────────────────────────────────────────────────────────</div>
+          <div class="t-line"><span class="t-user">🧑 Toi</span> &nbsp;Crée un petit quiz en Python avec 3 questions.</div>
+          <div class="t-line"><span class="t-ai">🤖 OpenCode</span> &nbsp;D'accord ! Je vais créer un fichier <span class="t-ok">quiz.py</span>.</div>
+          <span class="t-code">questions = [
+  ("Capitales", "Quelle est la capitale du Japon ?", "Tokyo"),
+  (" Maths  ", "Combien font 7 × 8 ?", "56"),
+]</span>
+          <div class="t-line t-ok">✔ Fichier créé : quiz.py</div>
+          <div class="t-line t-input">④ &gt; Demande une explication de ce code… <span class="cursor"></span></div>
+        </div>
+      </div>
+      <figcaption style="text-align:center;font-size:.85rem;color:var(--muted);margin-top:-8px;margin-bottom:18px">Reproduction simplifiée de l'interface pour apprendre à repérer les zones (les couleurs varient selon le thème choisi).</figcaption>
+
+      <table>
+        <thead><tr><th>Zone</th><th>À quoi ça sert</th><th>Raccourci utile</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① Sessions</strong></td><td>La liste de tes discussions. Une nouvelle discussion = une nouvelle session.</td><td><kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>N</kbd> : nouvelle session<br><kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>L</kbd> : liste</td></tr>
+          <tr><td><strong>② Conversation</strong></td><td>L'historique de tes messages et des réponses, avec le code proposé.</td><td><kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>U</kbd> : annuler<br><kbd>Échap</kbd> : arrêter</td></tr>
+          <tr><td><strong>③ Modèle / agent</strong></td><td>Le « cerveau » utilisé et le mode de travail (général, exploration…).</td><td><kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>M</kbd> : modèle<br><kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>A</kbd> : agent</td></tr>
+          <tr><td><strong>④ Saisie</strong></td><td>Le champ où tu écris ta demande. <kbd>Entrée</kbd> pour envoyer.</td><td><kbd>Maj</kbd>+<kbd>Entrée</kbd> : aller à la ligne</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <b>Le mot « raccourci »</b>
+        <kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>M</kbd> veut dire : maintiens Ctrl, appuie sur X, relâche, puis appuie sur M. C'est le « leader key » d'OpenCode. Dans l'application de bureau, tu peux aussi utiliser les menus.
+      </div>
+
+      <p>Pour voir toutes les actions possibles, appuie sur <kbd>Ctrl</kbd> + <kbd>P</kbd> : la palette de commandes s'ouvre. C'est le couteau suisse d'OpenCode.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="etape-4">
+      <div class="sec-head"><span class="sec-num">5</span><h2 class="sec-title">Étape 4 — Bien poser sa question</h2></div>
+      <p class="sec-sub">La qualité de la réponse dépend de ta consigne. Voici la méthode en 3 ingrédients.</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><div class="step-body">
+          <h3>Le but</h3>
+          <p>Qu'est-ce que tu veux obtenir ? « Un quiz avec 3 questions ».</p>
+        </div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-body">
+          <h3>Le contexte</h3>
+          <p>Pour qui ? Dans quel langage ? « Pour un exercice de seconde, en Python, niveau débutant ».</p>
+        </div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-body">
+          <h3>Les contraintes</h3>
+          <p>« Affiche le score à la fin. Commente chaque étape. N'utilise pas de bibliothèque spéciale. »</p>
+        </div></div>
+      </div>
+
+      <div class="duo">
+        <div class="bad">
+          <h4>❌ Consigne trop vague</h4>
+          <p>« Fais-moi un truc pour calculer. »<br>OpenCode ne peut pas deviner ce que tu as en tête.</p>
+        </div>
+        <div class="good">
+          <h4>✅ Consigne claire</h4>
+          <p>« Crée un programme Python qui convertit des degrés Celsius en Fahrenheit. Demande la valeur à l'utilisateur, affiche le résultat arrondi à 1 décimale et explique chaque ligne avec un commentaire. »</p>
+        </div>
+      </div>
+
+      <h3>Trois symboles à connaître</h3>
+      <table>
+        <thead><tr><th>Symbole</th><th>Sert à…</th><th>Exemple</th></tr></thead>
+        <tbody>
+          <tr><td><code>@</code></td><td>Joindre un fichier de ton dossier à la question.</td><td><code>Explique @quiz.py</code></td></tr>
+          <tr><td><code>/</code></td><td>Lancer une commande spéciale.</td><td><code>/models</code>, <code>/new</code>, <code>/sessions</code></td></tr>
+          <tr><td><code>!</code></td><td>Taper une commande du terminal sans quitter OpenCode.</td><td><code>!python quiz.py</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="tip">
+        <b>Phrase magique</b>
+        Ajoute souvent : <em>« Explique comme à un élève de seconde qui découvre le langage. »</em> Tu obtiendras des réponses beaucoup plus claires.
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="etape-5">
+      <div class="sec-head"><span class="sec-num">6</span><h2 class="sec-title">Exemple guidé — créer un quiz en 5 étapes</h2></div>
+      <p class="sec-sub">On applique la méthode pour un mini-projet. Tu peux reproduire chez toi.</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><div class="step-body">
+          <h3>Demande la première version</h3>
+          <div class="code">
+            <div class="code-head"><span>Ta 1ʳᵉ question</span><button class="copy" type="button">Copier</button></div>
+<pre><code>Crée un fichier quiz.py : un quiz en Python avec 3 questions
+à choix multiple sur les capitales. Affiche le score sur 3
+à la fin. Commente le code simplement. Niveau débutant.</code></pre>
+          </div>
+        </div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-body">
+          <h3>Observe ce qu'il fait</h3>
+          <p>OpenCode annonce le fichier qu'il va créer, puis affiche le code. Lis les commentaires : si tu ne comprends pas, demande tout de suite.</p>
+        </div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-body">
+          <h3>Fais une demande de précision</h3>
+          <div class="code">
+            <div class="code-head"><span>Ta 2ᵉ question</span><button class="copy" type="button">Copier</button></div>
+<pre><code>Explique-moi la ligne qui compte les bonnes réponses,
+avec un exemple simple.</code></pre>
+          </div>
+        </div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-body">
+          <h3>Améliore petit à petit</h3>
+          <p>« Ajoute une question sur les maths. » Puis : « Si la réponse est fausse, affiche la bonne réponse. » Une amélioration à la fois, c'est plus facile à vérifier.</p>
+        </div></div>
+        <div class="step"><span class="step-n">5</span><div class="step-body">
+          <h3>Teste le programme toi-même</h3>
+          <p>Tape <code>!python quiz.py</code> dans OpenCode, ou ouvre un terminal dans ton dossier et lance <code>python quiz.py</code>. Essaie de répondre juste et faux, puis regarde si le score est correct.</p>
+        </div></div>
+      </div>
+
+      <figure>
+        <img src="images/06-resultat.svg" alt="Illustration : un élève content regarde un petit quiz affiché sur son ordinateur.">
+        <figcaption>Objectif : un programme qui tourne, que tu comprends et que tu as testé toi-même. 🏆</figcaption>
+      </figure>
+
+      <div class="warn">
+        <b>Ne copie pas aveuglément</b>
+        Si une ligne te paraît bizarre, demande une explication avant de continuer. Un programme qui « marche » n'est pas forcément un programme que tu comprends — et c'est toi qui le présentes.
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="etape-6">
+      <div class="sec-head"><span class="sec-num">7</span><h2 class="sec-title">Étape 5 — Les autorisations : lis avant de dire oui</h2></div>
+      <p class="sec-sub">OpenCode peut modifier tes fichiers. Il demande ton accord avant chaque action importante.</p>
+
+      <figure>
+        <img src="images/05-permission.svg" alt="Illustration d'une fenêtre d'autorisation avec un bouclier et deux boutons, l'un vert et l'autre gris.">
+        <figcaption>Illustration d'une demande d'autorisation : le bouton vert permet l'action, le bouton gris la refuse.</figcaption>
+      </figure>
+
+      <h3>Que faut-il vérifier ?</h3>
+      <ul>
+        <li><strong>Quel fichier ?</strong> Doit-il vraiment créer ou modifier <code>quiz.py</code> et pas un autre ?</li>
+        <li><strong>Quelle action ?</strong> Écrire un fichier, lancer un programme, installer quelque chose ?</li>
+        <li><strong>Est-ce attendu ?</strong> Si tu as demandé un quiz et qu'il veut supprimer un dossier, refuse.</li>
+      </ul>
+
+      <div class="danger">
+        <b>Règle d'or</b>
+        Ne donne jamais ton accord pour une action que tu n'as pas comprise. En cas de doute, clique sur refuser et demande : <em>« Explique-moi ce que tu veux faire avant de le faire. »</em>
+      </div>
+
+      <p>Si tu veux qu'il t'explique avant d'agir, ajoute dans ta consigne : <em>« Avant de modifier un fichier, dis-moi ce que tu vas changer. »</em></p>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="etape-7">
+      <div class="sec-head"><span class="sec-num">8</span><h2 class="sec-title">Étape 6 — Vérifier le résultat</h2></div>
+      <p class="sec-sub">C'est l'étape qui fait la différence entre « j'ai du code » et « j'ai un programme qui marche ».</p>
+
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><div class="step-body">
+          <h3>Lis les changements</h3>
+          <p>OpenCode montre souvent un <strong>diff</strong> : les lignes ajoutées en vert, les lignes supprimées en rouge. Parcours-les comme si tu corrigeais une copie. Dans le terminal, appuie sur <kbd>D</kbd> pour ouvrir le visualiseur de différences.</p>
+        </div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-body">
+          <h3>Lance le programme</h3>
+          <p>Utilise <code>!python quiz.py</code> ou un terminal classique. Un programme qui s'affiche sans erreur, c'est déjà une bonne nouvelle.</p>
+        </div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-body">
+          <h3>Essaie des cas bizarres</h3>
+          <p>Entre un nombre négatif, une lettre à la place d'un chiffre, appuie sur Entrée sans rien écrire… C'est souvent là que les bugs apparaissent.</p>
+        </div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-body">
+          <h3>Demande une relecture</h3>
+          <div class="code">
+            <div class="code-head"><span>Ta question de vérification</span><button class="copy" type="button">Copier</button></div>
+<pre><code>Vérifie ce programme comme si tu étais mon professeur :
+indique ce qui peut poser problème et propose une amélioration
+simple, sans réécrire tout le code.</code></pre>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="card" id="etape-8">
+      <div class="sec-head"><span class="sec-num">9</span><h2 class="sec-title">Corriger, annuler, recommencer</h2></div>
+      <p class="sec-sub">Pas de panique : tout se répare.</p>
+
+      <table>
+        <thead><tr><th>Situation</th><th>Quoi faire</th></tr></thead>
+        <tbody>
+          <tr><td>La réponse part dans une mauvaise direction</td><td>Appuie sur <kbd>Échap</kbd> pour interrompre, puis reformule ta question.</td></tr>
+          <tr><td>Tu veux revenir en arrière</td><td><code>/undo</code> ou <kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>U</kbd>. Pour rétablir : <code>/redo</code> ou <kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>R</kbd>.</td></tr>
+          <tr><td>Tu changes de sujet</td><td>Crée une nouvelle session : <kbd>Ctrl</kbd>+<kbd>X</kbd> puis <kbd>N</kbd>, ou <code>/new</code>.</td></tr>
+          <tr><td>Tu ne trouves plus une discussion</td><td><code>/sessions</code> ou <kbd>Ctrl</kbd>+<kbd>O</kbd> pour retrouver tes sessions et projets récents.</td></tr>
+          <tr><td>Tu ne sais pas quelle commande utiliser</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd> ouvre la palette de commandes. Tape quelques lettres pour filtrer.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <b>Bon réflexe</b>
+        Avant une grosse modification, dis : <em>« Fais une copie de sécurité du fichier avant de le changer. »</em> Et garde tes projets dans un dossier clair.
+      </div>
+    </section>
+
+    <!-- Astuces -->
+    <section class="card" id="astuces">
+      <div class="sec-head"><span class="sec-num">★</span><h2 class="sec-title">Les 8 réflexes d'un bon utilisateur</h2></div>
+      <p class="sec-sub">Simple à retenir, et ça change tout.</p>
+      <ol>
+        <li><strong>Une tâche à la fois.</strong> « Crée le quiz » puis « Ajoute le score », pas les deux en même temps.</li>
+        <li><strong>Sois précis.</strong> Langage, niveau, nombre de questions, format de sortie.</li>
+        <li><strong>Demande des explications.</strong> Le but est d'apprendre, pas seulement de rendre un exercice.</li>
+        <li><strong>Teste toujours.</strong> Même avec un assistant, c'est ton programme.</li>
+        <li><strong>Lis avant d'accepter.</strong> Les autorisations ne sont pas des formalités.</li>
+        <li><strong>Garde tes secrets pour toi.</strong> Aucune donnée personnelle dans une discussion.</li>
+        <li><strong>Change de session quand tu changes de sujet.</strong> Le contexte reste propre.</li>
+        <li><strong>Garde un esprit critique.</strong> Une réponse sûre d'elle peut être fausse : vérifie dans la doc ou avec ton prof.</li>
+      </ol>
+
+      <div class="tip">
+        <b>Si tu es bloqué</b>
+        Tape <code>opencode --help</code> dans le terminal pour voir les commandes disponibles, ou consulte la documentation officielle sur <a href="https://opencode.ai/docs/" target="_blank" rel="noopener">opencode.ai/docs</a>. Et demande de l'aide à un adulte si nécessaire.
+      </div>
+    </section>
+
+    <!-- Défi -->
+    <section class="card" id="defi">
+      <div class="sec-head"><span class="sec-num">🎮</span><h2 class="sec-title">Le mini-défi : convertisseur de température</h2></div>
+      <p class="sec-sub">À toi de jouer ! Copie cette consigne dans OpenCode et suit les étapes.</p>
+
+      <div class="challenge">
+        <h3>Ta consigne à copier</h3>
+        <div class="code" style="margin-bottom:12px">
+          <div class="code-head"><span>Défi — niveau Seconde</span><button class="copy" type="button">Copier</button></div>
+<pre><code>Crée un programme Python nomme convertisseur.py qui convertit
+les degrés Celsius en Fahrenheit. Demande la température à
+l'utilisateur, affiche le résultat arrondi à 1 décimale, et
+comment chaque ligne avec des mots simples. Explique-moi ensuite
+la formule utilisée.</code></pre>
+        </div>
+        <p style="margin-bottom:8px"><strong>✅ Tu as réussi si…</strong></p>
+        <ul style="margin-bottom:0">
+          <li>Le fichier <code>convertisseur.py</code> existe dans ton dossier.</li>
+          <li>Le programme demande bien une valeur et affiche un résultat.</li>
+          <li>Tu peux expliquer la formule avec tes propres mots.</li>
+          <li>Tu as testé avec 0 °C (ça doit donner 32 °F) et avec 100 °C (212 °F).</li>
+        </ul>
+      </div>
+
+      <div class="warn">
+        <b>Bonus</b>
+        Demande ensuite : <em>« Ajoute la conversion inverse, Fahrenheit vers Celsius, avec un menu pour choisir. »</em> Tu verras : modifier un programme existant, c'est encore plus instructif que de le créer.
+      </div>
+    </section>
+
+    <!-- Glossaire -->
+    <section class="card" id="glossaire">
+      <div class="sec-head"><span class="sec-num">?</span><h2 class="sec-title">Petit glossaire</h2></div>
+      <p class="sec-sub">Les mots que tu vas croiser, expliqués simplement.</p>
+      <dl class="vocab">
+        <div><dt>Agent</dt><dd>Le « mode de travail » d'OpenCode. Un agent est orienté discussion, un autre exploration du code.</dd></div>
+        <div><dt>Diff</dt><dd>La liste des lignes modifiées dans un fichier. Vert = ajouté, rouge = supprimé.</dd></div>
+        <div><dt>Modèle</dt><dd>Le moteur d'IA qui génère les réponses. On peut en changer avec <code>/models</code>.</dd></div>
+        <div><dt>Permission</dt><dd>Une autorisation que tu donnes (ou refuses) avant qu'OpenCode modifie quelque chose.</dd></div>
+        <div><dt>Prompt / consigne</dt><dd>Le message que tu écris à OpenCode. Plus il est clair, plus la réponse est utile.</dd></div>
+        <div><dt>Session</dt><dd>Une discussion. Elle garde en mémoire ce qui a été dit avant.</dd></div>
+        <div><dt>Terminal</dt><dd>Une fenêtre de texte où l'on tape des commandes pour piloter l'ordinateur.</dd></div>
+        <div><dt>Commande slash</dt><dd>Une commande qui commence par <code>/</code>, comme <code>/new</code> ou <code>/connect</code>.</dd></div>
+      </dl>
+
+      <div class="note">
+        <b>Pour aller plus loin</b>
+        Quand tu seras à l'aise, tu pourras découvrir les <strong>skills</strong> (des « compétences » qu'on donne à OpenCode) et les <strong>MCP</strong> (des outils supplémentaires à brancher). Ce n'est pas nécessaire pour commencer.
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Tuto pédagogique réalisé pour découvrir OpenCode — illustrations simplifiées, commandes vérifiées sur la documentation officielle
+  <a href="https://opencode.ai/docs/" target="_blank" rel="noopener">opencode.ai/docs</a>.<br>
+  N'oublie pas : un assistant, ça aide… mais c'est toi qui apprends. 😊
+</footer>
+
+<button class="top-btn" id="toTop" type="button" aria-label="Revenir en haut de la page">↑</button>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    toTop.classList.toggle('show', h.scrollTop > 600);
+  }, {passive:true});
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Boutons « Copier »
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      var pre = btn.closest('.code').querySelector('pre');
+      var text = pre ? pre.innerText : '';
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch(e){
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      var old = btn.textContent;
+      btn.textContent = 'Copié ✔';
+      btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+    });
+  });
+
+  // Sommaire actif
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sommaire a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('active'); });
+          var link = links.find(function(a){ return a.getAttribute('href') === '#' + entry.target.id; });
+          if(link) link.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-90px 0px -65% 0px'});
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  }
+</script>
+</body>
+</html>

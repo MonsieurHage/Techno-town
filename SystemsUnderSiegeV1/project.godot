@@ -1,0 +1,39 @@
+; Engine configuration file for IGCSE Computing: Systems Under Siege.
+; Target: Godot 4.5 stable or newer. Renderer: GL Compatibility for browser export.
+
+[application]
+config/name="IGCSE Computing: Systems Under Siege"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+Progress="*res://scripts/autoload/progress.gd"
+Content="*res://scripts/autoload/content.gd"
+Audio="*res://scripts/autoload/audio.gd"
+Cloud="*res://scripts/autoload/cloud.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/msaa_2d=1
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/positional_shadow/atlas_size=2048
+environment/default_clear_color=Color(0.015, 0.035, 0.07, 1)
+
+[physics]
+common/physics_ticks_per_second=60
+
+[audio]
+buses/default_bus_layout=""

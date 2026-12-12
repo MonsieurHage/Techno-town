@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Un élève content avec son quiz qui fonctionne</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff8ff"/><stop offset="1" stop-color="#e9fbf3"/></linearGradient>
+    <linearGradient id="lap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1e3a5f" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="110" cy="100" r="90" fill="#fff" opacity=".45"/>
+  <circle cx="1100" cy="600" r="130" fill="#fff" opacity=".4"/>
+
+  <!-- confettis -->
+  <g opacity=".9">
+    <rect x="150" y="130" width="10" height="10" rx="2" fill="#fbbf24" transform="rotate(20 150 130)"/>
+    <rect x="230" y="80" width="8" height="8" rx="2" fill="#38bdf8" transform="rotate(45 230 80)"/>
+    <rect x="1040" y="120" width="10" height="10" rx="2" fill="#34d399" transform="rotate(15 1040 120)"/>
+    <rect x="1120" y="220" width="8" height="8" rx="2" fill="#8b5cf6"/>
+    <rect x="90" y="330" width="9" height="9" rx="2" fill="#fb7185" transform="rotate(30 90 330)"/>
+  </g>
+
+  <!-- ordinateur portable -->
+  <g filter="url(#s)">
+    <rect x="245" y="140" width="660" height="380" rx="20" fill="#334155"/>
+    <rect x="261" y="156" width="628" height="348" rx="10" fill="#0f172a"/>
+
+    <!-- en-tête du quiz -->
+    <rect x="261" y="156" width="628" height="52" rx="10" fill="#1d4ed8"/>
+    <rect x="261" y="190" width="628" height="18" fill="#1d4ed8"/>
+    <circle cx="290" cy="182" r="7" fill="#fbbf24"/>
+    <text x="310" y="189" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">Quiz — Les capitales</text>
+    <text x="855" y="189" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#bfdbfe">Score : 2 / 3</text>
+
+    <!-- question -->
+    <text x="292" y="252" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#e2e8f0">Question 3 / 3</text>
+    <text x="292" y="292" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="600" fill="#fff">Quelle est la capitale du Japon ?</text>
+
+    <!-- réponses -->
+    <rect x="292" y="316" width="566" height="44" rx="10" fill="#1e293b"/>
+    <circle cx="318" cy="338" r="14" fill="#334155"/>
+    <text x="318" y="345" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">A</text>
+    <text x="344" y="345" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#cbd5e1">Séoul</text>
+
+    <rect x="292" y="370" width="566" height="44" rx="10" fill="#1e293b"/>
+    <circle cx="318" cy="392" r="14" fill="#334155"/>
+    <text x="318" y="399" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">B</text>
+    <text x="344" y="399" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#cbd5e1">Pékin</text>
+
+    <rect x="292" y="424" width="566" height="50" rx="10" fill="#065f46" stroke="#34d399" stroke-width="3"/>
+    <circle cx="318" cy="449" r="14" fill="#34d399"/>
+    <text x="318" y="456" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#053e2d">C</text>
+    <text x="344" y="456" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">Tokyo ✔</text>
+
+    <!-- base du portable -->
+    <path d="M205 520 H945 L990 556 H160Z" fill="url(#lap)"/>
+    <path d="M225 524 H925 L950 546 H200Z" fill="#e2e8f0"/>
+    <rect x="530" y="530" width="90" height="8" rx="4" fill="#94a3b8"/>
+  </g>
+
+  <!-- trophée -->
+  <g transform="translate(940,300)" filter="url(#s)">
+    <path d="M20 0 h48 v22 c0 20 -10 32 -24 32 C30 54 20 42 20 22Z" fill="#fbbf24"/>
+    <path d="M20 10 H6 v10 c0 12 6 18 14 18 M68 10 h14 v10 c0 12 -6 18 -14 18" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+    <rect x="36" y="54" width="16" height="18" fill="#f59e0b"/>
+    <rect x="20" y="72" width="48" height="10" rx="5" fill="#b45309"/>
+  </g>
+
+  <!-- élève qui fait un pouce en l'air -->
+  <g transform="translate(1040,300)">
+    <circle cx="60" cy="60" r="46" fill="#f4c19e"/>
+    <path d="M14 58 C8 18 34 4 60 4 C90 4 112 22 106 58 C96 30 82 24 60 24 C38 24 24 32 14 58Z" fill="#243047"/>
+    <circle cx="44" cy="62" r="4.5" fill="#243047"/><circle cx="76" cy="62" r="4.5" fill="#243047"/>
+    <path d="M45 82 Q60 95 75 82" fill="none" stroke="#a9604a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M12 210 C12 148 34 122 60 122 C86 122 108 148 108 210Z" fill="#ec4899"/>
+    <!-- bras + pouce -->
+    <path d="M96 160 C130 150 138 120 130 96" fill="none" stroke="#ec4899" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="130" cy="86" r="19" fill="#f4c19e"/>
+    <rect x="122" y="42" width="17" height="45" rx="8" fill="#f4c19e"/>
+  </g>
+
+  <!-- cahier -->
+  <g transform="translate(60,520)">
+    <rect x="0" y="0" width="180" height="110" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3" transform="rotate(-6 90 55)"/>
+    <line x1="24" y1="30" x2="145" y2="24" stroke="#93c5fd" stroke-width="5" transform="rotate(-6 90 55)"/>
+    <line x1="24" y1="52" x2="160" y2="46" stroke="#dbe4f0" stroke-width="5" transform="rotate(-6 90 55)"/>
+    <line x1="24" y1="74" x2="130" y2="68" stroke="#dbe4f0" stroke-width="5" transform="rotate(-6 90 55)"/>
+  </g>
+
+  <text x="600" y="640" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0ea47a">Un programme qui tourne, que tu comprends et que tu as testé. Bravo !</text>
+</svg>

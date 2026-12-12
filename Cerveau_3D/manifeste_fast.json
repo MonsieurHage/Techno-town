@@ -1,0 +1,198 @@
+{
+  "unite": "mm",
+  "jeu_emboitement_mm": 0.24,
+  "epaisseur_paroi_mm": 0.9729999899864197,
+  "diametre_orifice_mm": 19.8,
+  "facteur_echelle": [
+    0.9909999966621399,
+    0.9200000166893005,
+    0.9729999899864197
+  ],
+  "pieces": [
+    {
+      "nom": "01_Frontal_Gauche",
+      "fichier": "01_Frontal_Gauche.stl",
+      "faces": 20544,
+      "volume_paroi_cm3": 6.7,
+      "dimensions_mm": [
+        74.0,
+        73.4,
+        100.4
+      ],
+      "orifice_centre_mm": [
+        -4.7,
+        -8.3,
+        55.6
+      ],
+      "euler": -182,
+      "etanche": true
+    },
+    {
+      "nom": "02_Parietal_Gauche",
+      "fichier": "02_Parietal_Gauche.stl",
+      "faces": 19226,
+      "volume_paroi_cm3": 6.0,
+      "dimensions_mm": [
+        71.0,
+        69.7,
+        75.4
+      ],
+      "orifice_centre_mm": [
+        -7.5,
+        7.1,
+        55.2
+      ],
+      "euler": -156,
+      "etanche": true
+    },
+    {
+      "nom": "03_Temporal_Gauche",
+      "fichier": "03_Temporal_Gauche.stl",
+      "faces": 11522,
+      "volume_paroi_cm3": 3.9,
+      "dimensions_mm": [
+        71.1,
+        108.8,
+        34.2
+      ],
+      "orifice_centre_mm": [
+        -38.2,
+        11.1,
+        -13.6
+      ],
+      "euler": -32,
+      "etanche": true
+    },
+    {
+      "nom": "04_Occipital_Gauche",
+      "fichier": "04_Occipital_Gauche.stl",
+      "faces": 9686,
+      "volume_paroi_cm3": 3.0,
+      "dimensions_mm": [
+        59.3,
+        47.0,
+        71.2
+      ],
+      "orifice_centre_mm": [
+        -7.3,
+        55.4,
+        43.3
+      ],
+      "euler": -30,
+      "etanche": true
+    },
+    {
+      "nom": "01_Frontal_Droite",
+      "fichier": "01_Frontal_Droite.stl",
+      "faces": 20090,
+      "volume_paroi_cm3": 5.9,
+      "dimensions_mm": [
+        69.7,
+        78.8,
+        101.0
+      ],
+      "orifice_centre_mm": [
+        4.7,
+        -2.7,
+        55.8
+      ],
+      "euler": -166,
+      "etanche": true
+    },
+    {
+      "nom": "02_Parietal_Droite",
+      "fichier": "02_Parietal_Droite.stl",
+      "faces": 17458,
+      "volume_paroi_cm3": 5.8,
+      "dimensions_mm": [
+        71.0,
+        64.6,
+        71.4
+      ],
+      "orifice_centre_mm": [
+        7.7,
+        9.4,
+        55.1
+      ],
+      "euler": -100,
+      "etanche": true
+    },
+    {
+      "nom": "03_Temporal_Droite",
+      "fichier": "03_Temporal_Droite.stl",
+      "faces": 11498,
+      "volume_paroi_cm3": 4.2,
+      "dimensions_mm": [
+        70.7,
+        110.9,
+        30.7
+      ],
+      "orifice_centre_mm": [
+        30.9,
+        16.5,
+        -13.8
+      ],
+      "euler": -30,
+      "etanche": true
+    },
+    {
+      "nom": "04_Occipital_Droite",
+      "fichier": "04_Occipital_Droite.stl",
+      "faces": 9360,
+      "volume_paroi_cm3": 2.9,
+      "dimensions_mm": [
+        60.8,
+        47.0,
+        71.2
+      ],
+      "orifice_centre_mm": [
+        5.5,
+        56.4,
+        43.4
+      ],
+      "euler": -22,
+      "etanche": true
+    },
+    {
+      "nom": "09_Cervelet",
+      "fichier": "09_Cervelet.stl",
+      "faces": 13186,
+      "volume_paroi_cm3": 3.9,
+      "dimensions_mm": [
+        94.4,
+        57.9,
+        41.7
+      ],
+      "orifice_centre_mm": [
+        5.7,
+        43.2,
+        -26.1
+      ],
+      "euler": -94,
+      "etanche": true
+    },
+    {
+      "nom": "10_Tronc_cerebral",
+      "fichier": "10_Tronc_cerebral.stl",
+      "faces": 3680,
+      "volume_paroi_cm3": 1.1,
+      "dimensions_mm": [
+        21.3,
+        21.5,
+        65.0
+      ],
+      "orifice_centre_mm": [
+        5.8,
+        8.6,
+        -35.2
+      ],
+      "euler": -2,
+      "etanche": true
+    }
+  ],
+  "dimensions_totales_mm": [
+    139.9,
+    167.0,
+    156.9
+  ]
+}

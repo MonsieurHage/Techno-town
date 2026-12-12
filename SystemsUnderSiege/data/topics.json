@@ -1,0 +1,92 @@
+[
+  {
+    "id": "data_representation",
+    "number": 1,
+    "name": "Data Representation",
+    "short": "Data",
+    "symbol": "◆",
+    "colour": "#35d7ff",
+    "description": "Binary, hexadecimal, character sets, sound, images, storage and compression."
+  },
+  {
+    "id": "data_transmission",
+    "number": 2,
+    "name": "Data Transmission",
+    "short": "Transmission",
+    "symbol": "➜",
+    "colour": "#5cffb1",
+    "description": "Packets, transmission methods, error detection and encryption."
+  },
+  {
+    "id": "hardware",
+    "number": 3,
+    "name": "Hardware",
+    "short": "Hardware",
+    "symbol": "▣",
+    "colour": "#ffc857",
+    "description": "CPU architecture, input and output devices, storage and network hardware."
+  },
+  {
+    "id": "software",
+    "number": 4,
+    "name": "Software",
+    "short": "Software",
+    "symbol": "⌘",
+    "colour": "#b39cff",
+    "description": "System software, application software, interrupts and language translators."
+  },
+  {
+    "id": "internet_uses",
+    "number": 5,
+    "name": "The Internet and Its Uses",
+    "short": "Internet",
+    "symbol": "◉",
+    "colour": "#ff8fb1",
+    "description": "The web, URLs, browsers, cookies, digital currency and cyber security."
+  },
+  {
+    "id": "emerging_technologies",
+    "number": 6,
+    "name": "Automated and Emerging Technologies",
+    "short": "Emerging tech",
+    "symbol": "✦",
+    "colour": "#7dffd6",
+    "description": "Automated systems, robotics and artificial intelligence."
+  },
+  {
+    "id": "algorithm_design",
+    "number": 7,
+    "name": "Algorithm Design and Problem-Solving",
+    "short": "Algorithms",
+    "symbol": "⌁",
+    "colour": "#ffb35c",
+    "description": "Development life cycle, decomposition, standard algorithms, tracing and testing."
+  },
+  {
+    "id": "programming",
+    "number": 8,
+    "name": "Programming",
+    "short": "Programming",
+    "symbol": "{ }",
+    "colour": "#6fd0ff",
+    "description": "Variables, control structures, arrays, file handling and maintainable code."
+  },
+  {
+    "id": "databases",
+    "number": 9,
+    "name": "Databases",
+    "short": "Databases",
+    "symbol": "▤",
+    "colour": "#c6ff6f",
+    "description": "Single-table databases, data types, primary keys and SQL queries."
+  },
+  {
+    "id": "boolean_logic",
+    "number": 10,
+    "name": "Boolean Logic",
+    "short": "Logic",
+    "symbol": "⊕",
+    "colour": "#ff6bd6",
+    "description": "Logic gates, truth tables, logic expressions and circuits."
+  }
+]

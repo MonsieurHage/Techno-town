@@ -1,0 +1,72 @@
+[
+  {
+    "id": "first_contact",
+    "name": "First Contact",
+    "symbol": "◈",
+    "description": "Restore your first system in the facility.",
+    "condition": "complete_1_mission"
+  },
+  {
+    "id": "binary_bootstrap",
+    "name": "Binary Bootstrap",
+    "symbol": "◆",
+    "description": "Complete Mission 1: The Binary Gate.",
+    "condition": "complete_m01_binary_gate"
+  },
+  {
+    "id": "quick_thinker",
+    "name": "Quick Thinker",
+    "symbol": "✧",
+    "description": "Answer five questions correctly on the first attempt in one mission.",
+    "condition": "five_first_try"
+  },
+  {
+    "id": "second_chance",
+    "name": "Second Chance",
+    "symbol": "↻",
+    "description": "Correct an answer after reviewing the feedback.",
+    "condition": "recover_after_wrong"
+  },
+  {
+    "id": "clean_sweep",
+    "name": "Clean Sweep",
+    "symbol": "⌁",
+    "description": "Disable every rogue unit in a mission without losing all stability.",
+    "condition": "all_drones_disabled"
+  },
+  {
+    "id": "systems_engineer",
+    "name": "Systems Engineer",
+    "symbol": "▣",
+    "description": "Complete five missions.",
+    "condition": "complete_5_missions"
+  },
+  {
+    "id": "code_repairer",
+    "name": "Code Repairer",
+    "symbol": "{ }",
+    "description": "Complete Mission 8: Python Lab.",
+    "condition": "complete_m08_python_lab"
+  },
+  {
+    "id": "query_master",
+    "name": "Query Master",
+    "symbol": "▤",
+    "description": "Complete Mission 9: Record Vault.",
+    "condition": "complete_m09_record_vault"
+  },
+  {
+    "id": "logic_guardian",
+    "name": "Logic Guardian",
+    "symbol": "⊕",
+    "description": "Complete Mission 10: Logic Shield.",
+    "condition": "complete_m10_logic_shield"
+  },
+  {
+    "id": "full_systems",
+    "name": "Full Systems Restored",
+    "symbol": "★",
+    "description": "Complete all ten missions.",
+    "condition": "complete_10_missions"
+  }
+]

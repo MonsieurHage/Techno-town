@@ -1,0 +1,82 @@
+[
+  {
+    "topic": "data_representation",
+    "subtitle": "How computers encode numbers, text, sound and images as binary data.",
+    "diagram": ["Real-world data", "Binary patterns", "Storage", "Decoded output"],
+    "caption": "Every file is represented as bits. The meaning of those bits depends on the encoding and metadata.",
+    "ideas": ["A bit stores 0 or 1; eight bits form a byte.", "Place values in an 8-bit byte are 128, 64, 32, 16, 8, 4, 2 and 1.", "A bitmap image uses pixels and colour depth; sound uses samples and bit depth.", "Compression reduces file size. Lossless compression preserves all original data; lossy compression removes some detail."],
+    "example": "Denary 13 = 8 + 4 + 1, so its 8-bit binary pattern is 00001101. A bitmap's uncompressed size is pixels × colour depth, before any file-header data."
+  },
+  {
+    "topic": "data_transmission",
+    "subtitle": "How data is divided, checked, routed and protected as it travels.",
+    "diagram": ["Sender", "Packets", "Network", "Reassembly"],
+    "caption": "Packets may take different routes. Sequence numbers help the receiver put them back in order.",
+    "ideas": ["A packet contains control information such as destination and sequence number, plus payload data.", "Packet switching sends packets independently across a network.", "Parity and checksums can detect some errors; ARQ can request retransmission.", "Encryption protects confidentiality: symmetric encryption uses a shared key, while asymmetric encryption uses a public/private key pair."],
+    "example": "If packet 3 arrives before packet 2, the receiver uses sequence numbers to reorder them. A missing packet can be requested again using an acknowledgement and timeout."
+  },
+  {
+    "topic": "hardware",
+    "subtitle": "The physical components that input, process, store and output data.",
+    "diagram": ["Input", "CPU + memory", "Output", "Secondary storage"],
+    "caption": "The CPU processes instructions and data; devices connect the computer to the outside world.",
+    "ideas": ["The control unit coordinates the fetch-decode-execute cycle.", "The ALU performs arithmetic and logic operations; registers hold small amounts of fast data and instructions.", "Primary memory includes RAM and ROM; secondary storage keeps files when power is off.", "A sensor is an input device; an actuator is an output device."],
+    "example": "A soil-moisture sensor sends a reading to a computer. The processor compares it with a threshold, then an output signal can activate a water pump."
+  },
+  {
+    "topic": "software",
+    "subtitle": "How operating systems, applications and translators make hardware useful.",
+    "diagram": ["Applications", "Operating system", "Drivers + utilities", "Hardware"],
+    "caption": "System software manages hardware and provides services used by application software.",
+    "ideas": ["An operating system manages memory, files, devices, users and the processor.", "Application software helps users complete tasks such as editing images or writing documents.", "A compiler translates a whole program; an interpreter translates and runs instructions one at a time.", "An IDE combines tools such as an editor, translator, run-time environment and debugger."],
+    "example": "When a key is pressed, an interrupt alerts the processor. The operating system pauses the current task, handles the event and then resumes the task."
+  },
+  {
+    "topic": "internet_uses",
+    "subtitle": "How the internet and web work, and how users stay safer online.",
+    "diagram": ["URL", "DNS lookup", "Web server", "Browser page"],
+    "caption": "DNS finds an IP address for a domain name; HTTP requests and responses transfer web resources.",
+    "ideas": ["The internet is a global network of networks. The World Wide Web is a service that uses the internet.", "A URL identifies a web resource; DNS translates a domain name into an IP address.", "Cookies can store small pieces of information in a browser, including session state.", "Phishing tricks users into revealing information. HTTPS uses encryption to protect data in transit."],
+    "example": "Typing a web address prompts a DNS lookup. The browser contacts the server using HTTP over a secure connection when HTTPS is used."
+  },
+  {
+    "topic": "emerging_technologies",
+    "subtitle": "How automated systems sense, decide and act, including robotics and AI.",
+    "diagram": ["Sensor", "Processor", "Decision", "Actuator"],
+    "caption": "An automated system reads inputs, processes them using rules or a model, then produces an output.",
+    "ideas": ["A sensor measures a physical condition and sends data to a processor.", "The processor compares readings with rules or instructions.", "An actuator creates a physical action, such as moving a motor or opening a valve.", "AI systems can identify patterns, but their results depend on data quality and can raise ethical concerns."],
+    "example": "In a greenhouse, a moisture sensor reports dry soil. The controller compares the reading with a threshold and switches on a pump."
+  },
+  {
+    "topic": "algorithm_design",
+    "subtitle": "How to plan, trace, test and improve a step-by-step solution.",
+    "diagram": ["Define problem", "Design steps", "Trace + test", "Refine"],
+    "caption": "A reliable algorithm is designed for the problem and checked with suitable test data.",
+    "ideas": ["Decomposition breaks a large problem into smaller parts; abstraction removes irrelevant detail.", "A trace table records how variables change as an algorithm runs.", "Linear search checks items one by one; binary search repeatedly halves a sorted list.", "Boundary, normal, abnormal and extreme test data check different behaviours."],
+    "example": "To find a name in an unsorted list, use linear search. To use binary search, first ensure the list is sorted. Test the first and last valid values as boundary cases."
+  },
+  {
+    "topic": "programming",
+    "subtitle": "How variables, selection, iteration and subprograms control a solution.",
+    "diagram": ["Input", "Variables", "Selection / loops", "Output"],
+    "caption": "Programs use data and control structures to turn inputs into useful outputs.",
+    "ideas": ["A variable stores a value that can change; a constant stores a value that should not change.", "Selection chooses a path using a condition; iteration repeats instructions.", "Arrays store multiple related values under one name.", "Procedures and functions organise reusable code; parameters pass information into a subprogram."],
+    "example": "A loop can process every reading in an array and add it to a running total. A function can then return the average."
+  },
+  {
+    "topic": "databases",
+    "subtitle": "How tables organise records and how SQL retrieves selected data.",
+    "diagram": ["Table", "Fields", "Records", "SQL result"],
+    "caption": "A database table stores records in rows and fields in columns. A primary key identifies each record.",
+    "ideas": ["A field stores one kind of data; a record contains related field values.", "A primary key must uniquely identify each record.", "Data types define the kind of value stored in a field.", "SQL uses SELECT and FROM to choose fields and a table; WHERE filters records."],
+    "example": "SELECT name FROM robots WHERE status = 'active'; returns the name field for records whose status is active."
+  },
+  {
+    "topic": "boolean_logic",
+    "subtitle": "How logic gates combine binary inputs to produce an output.",
+    "diagram": ["Input A", "AND / OR / NOT", "Output", "Truth table"],
+    "caption": "A truth table lists every possible input combination and the output for a logic circuit.",
+    "ideas": ["NOT reverses a single input.", "AND outputs 1 only when both inputs are 1; OR outputs 1 when at least one input is 1.", "NAND is the opposite of AND; NOR is the opposite of OR.", "XOR outputs 1 when the two inputs are different."],
+    "example": "For A = 1 and B = 0, A AND B = 0, A OR B = 1, and A XOR B = 1."
+  }
+]

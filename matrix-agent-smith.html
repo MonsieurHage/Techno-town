@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE MATRIX — Agent Smith // Code Construct</title>
+<style>
+  :root { --green: #00ff6a; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; background: #000; overflow: hidden;
+    font-family: "Courier New", Consolas, monospace;
+  }
+  #scene { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+  canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 1; }
+
+  .scanlines, .grain, .vignette, .glowfx {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .scanlines {
+    z-index: 3;
+    background: repeating-linear-gradient(to bottom,
+      rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+      rgba(0,0,0,.20) 3px, rgba(0,0,0,.20) 4px);
+    opacity: .45;
+  }
+  .grain {
+    z-index: 4; opacity: .07; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glowfx {
+    z-index: 2;
+    background: radial-gradient(ellipse at 55% 47%, rgba(150,255,195,.09) 0%, rgba(0,255,90,.03) 32%, transparent 65%);
+    mix-blend-mode: screen;
+  }
+  .vignette {
+    z-index: 5;
+    background:
+      radial-gradient(ellipse at 55% 47%, transparent 30%, rgba(0,0,0,.35) 66%, rgba(0,0,0,.94) 100%),
+      linear-gradient(90deg, rgba(0,0,0,.55) 0%, transparent 22%, transparent 82%, rgba(0,0,0,.25) 100%);
+  }
+  .hud {
+    position: absolute; z-index: 6; top: 20px; right: 24px;
+    color: var(--green); font-size: 11px; letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(0,255,90,.9); opacity: .75; user-select: none;
+  }
+  .hud .bar { margin-top: 7px; width: 190px; height: 2px; background: rgba(0,255,90,.18); }
+  .hud .bar i { display: block; height: 100%; width: 0; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .hint {
+    position: absolute; left: 24px; bottom: 18px; z-index: 6;
+    color: rgba(0,255,90,.34); font-size: 10px; letter-spacing: 3px; user-select: none;
+  }
+</style>
+</head>
+<body>
+<div id="scene">
+  <canvas id="c"></canvas>
+  <div class="glowfx"></div>
+  <div class="scanlines"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="hud">
+    <div id="hudTime">00.0 / 30.0</div>
+    <div class="bar"><i id="hudBar"></i></div>
+  </div>
+  <div class="hint">WAKE UP, NEO — 30s LOOP</div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LOOP = 30;
+  const STEP = 1.2;                         // 25 pas exacts sur 30 s
+  const GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const G = (i) => GLYPHS[i % GLYPHS.length];
+
+  // Atlas de glyphes pré-rendus : beaucoup plus rapide que fillText par caractère
+  const ATLAS = 24, ACOLS = 16, AROWS = Math.ceil(GLYPHS.length / ACOLS);
+  function buildAtlas(color) {
+    const c = document.createElement('canvas');
+    c.width = ACOLS * ATLAS; c.height = AROWS * ATLAS;
+    const x = c.getContext('2d');
+    x.font = 'bold 20px monospace';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = color;
+    for (let i = 0; i < GLYPHS.length; i++) {
+      x.fillText(GLYPHS[i], (i % ACOLS + .5) * ATLAS, ((i / ACOLS) | 0) * ATLAS + ATLAS / 2);
+    }
+    return c;
+  }
+  const atlasGreen = buildAtlas('#00ff62');
+  const atlasWhite = buildAtlas('#eafff2');
+  function glyph(idx, x, y, size, alpha, white) {
+    if (alpha <= .015) return;
+    ctx.globalAlpha = alpha > 1 ? 1 : alpha;
+    const gx = (idx % ACOLS) * ATLAS, gy = ((idx / ACOLS) | 0) * ATLAS;
+    ctx.drawImage(white ? atlasWhite : atlasGreen,
+      gx, gy, ATLAS, ATLAS, x - size / 2, y - size / 2, size, size);
+  }
+
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d', { alpha: false });
+  const hudTime = document.getElementById('hudTime');
+  const hudBar = document.getElementById('hudBar');
+
+  const FW = 220, FH = 480;
+  const CW = 6, CH = 9;
+  const COLS = Math.ceil(FW / CW), ROWS = Math.ceil(FH / CH);
+
+  const maskCv = document.createElement('canvas');
+  maskCv.width = COLS; maskCv.height = ROWS;
+  const mctx = maskCv.getContext('2d', { willReadFrequently: true });
+  const cellGlyph = new Uint8Array(COLS * ROWS);
+
+  let W = 0, H = 0, dpr = 1;
+  let vx = 0, vy = 0, fp = 0;
+  let figLeft = 0, figTop = 0, figScale = 1;
+  let tunnelFlow = 0, prevNow = 0;
+
+  // Grilles de caractères du couloir : [paroi][colonne][tranche]
+  const WALLS = [
+    { axis: 'x', val: -1.10, u0: -0.75, u1: 0.75, cols: 17, gain: .65 },
+    { axis: 'x', val:  1.10, u0: -0.75, u1: 0.75, cols: 17, gain: 1.00 },
+    { axis: 'y', val: -0.75, u0: -1.10, u1: 1.10, cols: 22, gain: .82 },
+    { axis: 'y', val:  0.75, u0: -1.10, u1: 1.10, cols: 22, gain: .98 }
+  ];
+  const Z_NEAR = 1, Z_FAR = 40, DZ = 0.68;
+  const SLICES = Math.floor((Z_FAR - Z_NEAR) / DZ);
+  const tGlyph = WALLS.map(w =>
+    Array.from({ length: w.cols }, () =>
+      Uint8Array.from({ length: SLICES }, () => (Math.random() * GLYPHS.length) | 0)));
+  const tNoise = WALLS.map(w =>
+    Array.from({ length: w.cols }, () =>
+      Float32Array.from({ length: SLICES }, () => Math.random())));
+  const tHot = WALLS.map(w =>
+    Array.from({ length: w.cols }, () =>
+      Float32Array.from({ length: SLICES }, () => Math.random())));
+  const cellNoise = Float32Array.from({ length: COLS * ROWS }, () => Math.random());
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * dpr);
+    cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+
+    vx = W * 0.555;
+    vy = H * 0.47;
+    fp = Math.min(W, H) * 1.12;
+
+    figScale = Math.min((H * 0.64) / FH, (W * 0.42) / FW, 1.85);
+    figLeft = W * 0.5 - (FW * figScale) / 2;
+    figTop = (H - FH * figScale) / 2 + H * 0.035;
+  }
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function smoothstep(a, b, x) {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function hash(a, b, c) {
+    const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  /* ---------------- Couloir de code en perspective ---------------- */
+  function drawTunnel(t, walkAmp) {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+
+    // lueur diffuse au fond
+    const bg = ctx.createRadialGradient(vx, vy, 0, vx, vy, Math.min(W, H) * .55);
+    bg.addColorStop(0, 'rgba(10,40,20,1)');
+    bg.addColorStop(.35, 'rgba(2,18,8,1)');
+    bg.addColorStop(1, 'rgba(0,3,1,1)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // lignes de perspective (plancher / plafond / parois)
+    ctx.lineWidth = 1;
+    for (let wi = 0; wi < WALLS.length; wi++) {
+      const w = WALLS[wi];
+      for (let c = 0; c < w.cols; c++) {
+        const u = lerp(w.u0, w.u1, (c + .5) / w.cols);
+        const p0 = w.axis === 'x' ? [vx + w.val * fp / Z_NEAR, vy + u * fp / Z_NEAR]
+                                  : [vx + u * fp / Z_NEAR, vy + w.val * fp / Z_NEAR];
+        const p1 = w.axis === 'x' ? [vx + w.val * fp / Z_FAR, vy + u * fp / Z_FAR]
+                                  : [vx + u * fp / Z_FAR, vy + w.val * fp / Z_FAR];
+        ctx.strokeStyle = 'rgba(0,255,90,' + (.035 * w.gain).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      }
+    }
+
+    // ruissellement de caractères vers la caméra
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const range = Z_FAR - Z_NEAR;
+    for (let wi = 0; wi < WALLS.length; wi++) {
+      const w = WALLS[wi];
+      const wallPulse = .86 + .14 * Math.sin(t * 7 + wi);
+      for (let c = 0; c < w.cols; c++) {
+        const u = lerp(w.u0, w.u1, (c + .5) / w.cols);
+        for (let s = 0; s < SLICES; s++) {
+          let z = Z_NEAR + (((s * DZ - tunnelFlow) % range) + range) % range;
+          if (z < Z_NEAR || z > Z_FAR) continue;
+
+          const depth = 1 - (z - Z_NEAR) / range;
+          const size = clamp(fp / z * .040, 1.4, 13);
+          if (size < 1.5) continue;
+
+          const sx = w.axis === 'x' ? vx + w.val * fp / z : vx + u * fp / z;
+          const sy = w.axis === 'x' ? vy + u * fp / z : vy + w.val * fp / z;
+          if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+
+          const band = (Math.floor(z / 3.6) % 2 === 0) ? .42 : 1;
+          const flick = .55 + .45 * tNoise[wi][c][s];
+          const fog = depth * depth;
+          const a = clamp((.10 + .90 * fog) * band * flick * w.gain * wallPulse, 0, 1);
+          if (a < .035) continue;
+
+          const hot = tHot[wi][c][s] > .982;
+          if (Math.random() < .025) tGlyph[wi][c][s] = (Math.random() * GLYPHS.length) | 0;
+          glyph(tGlyph[wi][c][s], sx, sy, size, a, hot);
+        }
+      }
+    }
+
+    // silhouettes diffusees dans l'ouverture
+    drawGhosts(t);
+
+    // coeur lumineux du point de fuite
+    const pulse = .82 + .18 * Math.sin(t * 1.7);
+    const core = ctx.createRadialGradient(vx, vy, 0, vx, vy, 68 * pulse);
+    core.addColorStop(0, 'rgba(235,255,242,.60)');
+    core.addColorStop(.18, 'rgba(150,255,190,.28)');
+    core.addColorStop(.55, 'rgba(0,255,90,.09)');
+    core.addColorStop(1, 'rgba(0,255,90,0)');
+    ctx.fillStyle = core;
+    ctx.fillRect(vx - 90, vy - 90, 180, 180);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawGhosts(t) {
+    const unit = Math.min(W, H) / 900;
+    const specs = [
+      { dx: -62, h: 165, a: .55 },
+      { dx:  -8, h: 205, a: .80 },
+      { dx:  52, h: 180, a: .65 },
+      { dx:  92, h: 120, a: .35 }
+    ];
+    const widths = [.18,.26,.30,.34,.42,.62,.86,.90,.78,.72,.70,.66,.60,.42,.42,.40,.40,.38,.34,.34];
+
+    for (const s of specs) {
+      const x = vx + s.dx * unit;
+      const h = s.h * unit;
+      const top = vy - h * .62;
+      const rowH = h / widths.length;
+      for (let r = 0; r < widths.length; r++) {
+        const half = widths[r] * h * .30;
+        const y = top + r * rowH;
+        for (let k = -3; k <= 3; k++) {
+          const fx = x + k * (h * .09);
+          if (Math.abs(fx - x) > half) continue;
+          const n = (((k * 37 + r * 61 + ((t * 11) | 0) * 13 + (s.dx | 0)) % 97) + 97) % 97 / 97;
+          if (n < .28) continue;                     // fragmentation
+          const a = clamp((.25 + .75 * n) * s.a, 0, 1);
+          const idx = (r * 17 + k * 7 + (t * 13) | 0);
+          glyph(idx, fx, y, 17 * unit, a * .13, false);
+          glyph(idx, fx, y, 8 * unit, n > .90 ? a : a * .72, n > .90);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------------- Masque de Smith ---------------- */
+  function poly(m, pts, val) {
+    m.fillStyle = 'rgb(' + val + ',' + val + ',' + val + ')';
+    m.beginPath(); m.moveTo(pts[0], pts[1]);
+    for (let i = 2; i < pts.length; i += 2) m.lineTo(pts[i], pts[i + 1]);
+    m.closePath(); m.fill();
+  }
+  function ell(m, x, y, rx, ry, val) {
+    m.fillStyle = 'rgb(' + val + ',' + val + ',' + val + ')';
+    m.beginPath(); m.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); m.fill();
+  }
+  function seg(m, x1, y1, x2, y2, w, val) {
+    m.strokeStyle = 'rgb(' + val + ',' + val + ',' + val + ')';
+    m.lineWidth = w; m.lineCap = 'round';
+    m.beginPath(); m.moveTo(x1, y1); m.lineTo(x2, y2); m.stroke();
+  }
+
+  function drawMask(pose) {
+    const m = mctx;
+    m.setTransform(1, 0, 0, 1, 0, 0);
+    m.clearRect(0, 0, COLS, ROWS);
+    m.setTransform(1 / CW, 0, 0, 1 / CH, 0, 0);
+
+    // jambes
+    for (const leg of [{ hip: 90, a: pose.legA }, { hip: 130, a: -pose.legA }]) {
+      m.save(); m.translate(leg.hip, 316); m.rotate(leg.a);
+      poly(m, [-14, -5, 14, -5, 12, 132, -12, 132], 88);
+      poly(m, [-12, 128, 12, 128, 10, 138, -14, 138], 44);
+      m.restore();
+    }
+
+    // veste, chemise, revers, cravate
+    poly(m, [60, 132, 88, 120, 110, 115, 132, 120, 160, 132, 168, 322, 52, 322], 96);
+    poly(m, [93, 125, 127, 125, 110, 200], 222);
+    poly(m, [60, 132, 93, 125, 110, 200, 85, 158], 70);
+    poly(m, [160, 132, 127, 125, 110, 200, 135, 158], 70);
+    poly(m, [104, 139, 116, 139, 114, 234, 110, 250, 106, 234], 32);
+    // épaules et pinces de veste
+    seg(m, 60, 134, 52, 176, 5, 128);
+    seg(m, 160, 134, 168, 176, 5, 128);
+
+    // bras gauche
+    m.save(); m.translate(64, 134); m.rotate(-pose.armA);
+    seg(m, 0, 0, -11, 102, 19, 90);
+    ell(m, -11, 108, 8, 11, 170);
+    m.restore();
+
+    // tête
+    m.save(); m.translate(110, 104); m.rotate(pose.headTilt); m.translate(-110, -104);
+    poly(m, [101, 99, 119, 99, 119, 132, 101, 132], 145);
+    ell(m, 81, 72, 6, 10, 140); ell(m, 139, 72, 6, 10, 140);
+    ell(m, 110, 70, 29, 37, 185);
+    m.fillStyle = 'rgb(22,22,22)';
+    m.beginPath();
+    m.moveTo(81, 64); m.quadraticCurveTo(80, 24, 110, 21);
+    m.quadraticCurveTo(142, 23, 139, 65);
+    m.quadraticCurveTo(131, 42, 117, 42);
+    m.quadraticCurveTo(103, 36, 92, 48);
+    m.quadraticCurveTo(86, 54, 81, 64);
+    m.fill();
+    m.restore();
+
+    // bras droit avec coude IK
+    const S = { x: 156, y: 132 }, Hh = pose.hand;
+    const dx = Hh.x - S.x, dy = Hh.y - S.y, d = Math.max(1, Math.hypot(dx, dy));
+    const L1 = 64, L2 = 72;
+    const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+    const ux = dx / d, uy = dy / d;
+    const bx = S.x + a * ux, by = S.y + a * uy;
+    let ex = bx + h * -uy, ey = by + h * ux;
+    if (ex < bx) { ex = bx - h * -uy; ey = by - h * ux; }
+    seg(m, S.x, S.y, ex, ey, 21, 92);
+    seg(m, ex, ey, Hh.x, Hh.y, 18, 86);
+    ell(m, Hh.x, Hh.y, 9, 11, 175);
+
+    // lunettes : monture brillante, verres vides
+    const cx = Hh.x, cy = Hh.y - 8;
+    m.fillStyle = 'rgb(250,250,250)';
+    m.fillRect(cx - 32, cy - 12, 31, 23);
+    m.fillRect(cx + 1, cy - 12, 31, 23);
+    m.fillRect(cx - 5, cy - 7, 10, 6);
+    m.fillRect(cx - 39, cy - 12, 9, 6);
+    m.fillRect(cx + 30, cy - 12, 9, 6);
+    m.fillStyle = '#000';
+    m.fillRect(cx - 30, cy - 10, 27, 19);
+    m.fillRect(cx + 3, cy - 10, 27, 19);
+  }
+
+  function drawSmith(t, pose) {
+    // halo
+    const gy = figTop + FH * figScale * .42;
+    const glow = ctx.createRadialGradient(vx, gy, 6, vx, gy, 210 * figScale);
+    glow.addColorStop(0, 'rgba(0,255,90,.16)');
+    glow.addColorStop(.5, 'rgba(0,255,90,.045)');
+    glow.addColorStop(1, 'rgba(0,255,90,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(vx - 260 * figScale, gy - 260 * figScale, 520 * figScale, 520 * figScale);
+
+    drawMask(pose);
+    const px = mctx.getImageData(0, 0, COLS, ROWS).data;
+    const fsz = Math.max(5, 8.4 * figScale);
+    const smithPulse = .9 + .1 * Math.sin(t * 10);
+
+    // passe bloom légère sur les zones très lumineuses
+    for (let j = 0; j < ROWS; j++) {
+      for (let i = 0; i < COLS; i++) {
+        const p = (j * COLS + i) * 4;
+        if (px[p + 3] === 0 || px[p] < 205) continue;
+        glyph(cellGlyph[j * COLS + i],
+          figLeft + (i + .5) * CW * figScale, figTop + j * CH * figScale,
+          fsz * 2, .09, false);
+      }
+    }
+
+    // passe nette
+    for (let j = 0; j < ROWS; j++) {
+      for (let i = 0; i < COLS; i++) {
+        const p = (j * COLS + i) * 4;
+        if (px[p + 3] === 0) continue;
+        const v = px[p];
+        if (v < 12) continue;                        // verres noirs
+
+        const idx = j * COLS + i;
+        if (Math.random() < (v > 200 ? .22 : .10)) cellGlyph[idx] = (Math.random() * GLYPHS.length) | 0;
+
+        const pulse = (.74 + .26 * cellNoise[idx]) * smithPulse;
+        const flow = ((j * 2.4 - t * 22) % 58 + 58) % 58;
+        const white = flow < 1.5 || v >= 230;
+        let a;
+        if (v >= 230) a = pulse;
+        else if (v >= 165) a = .84 * pulse;
+        else if (v >= 105) a = .82 * pulse;
+        else if (v >= 60) a = .70 * pulse;
+        else a = .56 * pulse;
+        if (flow < 1.5) a = .95;
+
+        glyph(cellGlyph[idx],
+          figLeft + (i + .5) * CW * figScale, figTop + j * CH * figScale,
+          fsz, a, white);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------------- Pluie avant-plan ---------------- */
+  const FG = 34;
+  const fg = Array.from({ length: FG }, () => ({
+    x: Math.random(), y: Math.random(), s: .4 + Math.random() * 1.2, g: (Math.random() * GLYPHS.length) | 0
+  }));
+  function drawForeground(t) {
+    for (const p of fg) {
+      p.y += p.s * .006;
+      if (p.y > 1.1) { p.y = -.1; p.x = Math.random(); }
+      if (Math.random() < .08) p.g = (Math.random() * GLYPHS.length) | 0;
+      const y = p.y * H, len = 26 * p.s;
+      const grad = ctx.createLinearGradient(0, y - len, 0, y);
+      grad.addColorStop(0, 'rgba(0,255,90,0)');
+      grad.addColorStop(1, 'rgba(0,255,90,.22)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(p.x * W, y - len, 1.2, len);
+      glyph(p.g, p.x * W, y, 10 * p.s, .30, true);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------------- Séquence 30 s ---------------- */
+  function poseAt(t) {
+    const ph = (t / STEP) * Math.PI * 2;
+    const s = Math.sin(ph), c = Math.cos(ph);
+    const pause = smoothstep(7.8, 9.2, t) * (1 - smoothstep(14.4, 16.0, t));
+    const amp = 1 - pause;
+    const raise = smoothstep(9.3, 11.4, t) * (1 - smoothstep(12.8, 14.6, t));
+    return {
+      legA: 21 * s * amp * Math.PI / 180,
+      armA: 17 * s * amp * Math.PI / 180,
+      headTilt: -3.5 * raise * Math.PI / 180,
+      hand: { x: lerp(150, 112, raise) + 5 * s * amp,
+              y: lerp(246, 68, raise) + 3 * c * amp },
+      bob: 3.2 * Math.abs(s) * amp + 1.1 * Math.sin(t * 2.2) * pause,
+      amp
+    };
+  }
+
+  function frame(now) {
+    if (!prevNow) prevNow = now;
+    const dt = Math.min(.05, (now - prevNow) / 1000);
+    prevNow = now;
+    const t = (now / 1000) % LOOP;
+    const pose = poseAt(t);
+
+    // le code du couloir accélère quand il marche, ralentit quand il s'arrête
+    tunnelFlow = (tunnelFlow + (3.5 + 8.5 * pose.amp) * dt) % (Z_FAR - Z_NEAR);
+
+    drawTunnel(t, pose.amp);
+    const savedTop = figTop;
+    figTop = savedTop - pose.bob * figScale;
+    drawSmith(t, pose);
+    figTop = savedTop;
+    drawForeground(t);
+
+    hudTime.textContent = t.toFixed(1).padStart(4, '0') + ' / 30.0';
+    hudBar.style.width = (t / LOOP * 100).toFixed(1) + '%';
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

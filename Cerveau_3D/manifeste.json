@@ -1,0 +1,127 @@
+{
+  "unite": "mm",
+  "jeu_emboitement_mm": 0.23,
+  "facteur_echelle": [
+    0.9599999785423279,
+    0.8999999761581421,
+    0.9599999785423279
+  ],
+  "pieces": [
+    {
+      "nom": "01_Frontal_Gauche",
+      "fichier": "01_Frontal_Gauche.stl",
+      "faces": 81184,
+      "volume_cm3": 206.2,
+      "dimensions_mm": [
+        72.9,
+        77.5,
+        104.0
+      ]
+    },
+    {
+      "nom": "02_Parietal_Gauche",
+      "fichier": "02_Parietal_Gauche.stl",
+      "faces": 70922,
+      "volume_cm3": 208.4,
+      "dimensions_mm": [
+        71.3,
+        69.8,
+        77.0
+      ]
+    },
+    {
+      "nom": "03_Temporal_Gauche",
+      "fichier": "03_Temporal_Gauche.stl",
+      "faces": 59654,
+      "volume_cm3": 130.2,
+      "dimensions_mm": [
+        72.4,
+        109.5,
+        37.9
+      ]
+    },
+    {
+      "nom": "04_Occipital_Gauche",
+      "fichier": "04_Occipital_Gauche.stl",
+      "faces": 44440,
+      "volume_cm3": 104.7,
+      "dimensions_mm": [
+        61.1,
+        47.9,
+        74.6
+      ]
+    },
+    {
+      "nom": "01_Frontal_Droite",
+      "fichier": "01_Frontal_Droite.stl",
+      "faces": 87538,
+      "volume_cm3": 238.7,
+      "dimensions_mm": [
+        70.2,
+        80.6,
+        105.1
+      ]
+    },
+    {
+      "nom": "02_Parietal_Droite",
+      "fichier": "02_Parietal_Droite.stl",
+      "faces": 65068,
+      "volume_cm3": 182.5,
+      "dimensions_mm": [
+        70.4,
+        68.9,
+        74.4
+      ]
+    },
+    {
+      "nom": "03_Temporal_Droite",
+      "fichier": "03_Temporal_Droite.stl",
+      "faces": 61008,
+      "volume_cm3": 132.5,
+      "dimensions_mm": [
+        71.8,
+        110.8,
+        37.8
+      ]
+    },
+    {
+      "nom": "04_Occipital_Droite",
+      "fichier": "04_Occipital_Droite.stl",
+      "faces": 44096,
+      "volume_cm3": 103.0,
+      "dimensions_mm": [
+        61.6,
+        47.8,
+        75.5
+      ]
+    },
+    {
+      "nom": "09_Cervelet",
+      "fichier": "09_Cervelet.stl",
+      "faces": 54364,
+      "volume_cm3": 123.6,
+      "dimensions_mm": [
+        95.9,
+        60.1,
+        42.4
+      ]
+    },
+    {
+      "nom": "10_Tronc_cerebral",
+      "fichier": "10_Tronc_cerebral.stl",
+      "faces": 12822,
+      "volume_cm3": 17.5,
+      "dimensions_mm": [
+        22.7,
+        23.1,
+        66.2
+      ]
+    }
+  ],
+  "dimensions_totales_mm": [
+    140.3,
+    167.0,
+    157.1
+  ],
+  "volume_total_cm3": 1447.3
+}

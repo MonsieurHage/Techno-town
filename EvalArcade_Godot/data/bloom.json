@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "titre": "Taxonomie de Bloom - revision Anderson & Krathwohl (2001)",
+  "source": "Anderson, L. W., Krathwohl, D. R., et al. (2001). A Taxonomy for Learning, Teaching, and Assessing: A Revision of Bloom's Taxonomy of Educational Objectives. Longman. Revision de la taxonomie de Bloom et al. (1956).",
+  "reference_fr": "https://fr.wikipedia.org/wiki/Taxonomie_de_Bloom",
+  "niveaux": [
+    {
+      "id": "memoriser",
+      "rang": 1,
+      "nom": "Memoriser",
+      "verbes": ["reconnaitre", "rappeler", "identifier", "nommer"],
+      "description": "Retrouver des connaissances factuelles en memoire a long terme.",
+      "couleur": "#7bdff2"
+    },
+    {
+      "id": "comprendre",
+      "rang": 2,
+      "nom": "Comprendre",
+      "verbes": ["expliquer", "interpreter", "exemplifier", "resumer"],
+      "description": "Construire le sens d'un message, donner une explication.",
+      "couleur": "#8ac926"
+    },
+    {
+      "id": "appliquer",
+      "rang": 3,
+      "nom": "Appliquer",
+      "verbes": ["appliquer", "utiliser", "mettre en oeuvre", "resoudre"],
+      "description": "Mettre en pratique une procedure dans une situation nouvelle.",
+      "couleur": "#ffd93d"
+    },
+    {
+      "id": "analyser",
+      "rang": 4,
+      "nom": "Analyser",
+      "verbes": ["distinguer", "comparer", "relier", "decomposer"],
+      "description": "Decomposer un ensemble, etablir des relations entre les parties.",
+      "couleur": "#ff9f1c"
+    },
+    {
+      "id": "evaluer",
+      "rang": 5,
+      "nom": "Evaluer",
+      "verbes": ["justifier", "argumenter", "juger", "critiquer"],
+      "description": "Portrait un jugement au regard de criteres et de normes.",
+      "couleur": "#ff5c8a"
+    },
+    {
+      "id": "creer",
+      "rang": 6,
+      "nom": "Creer",
+      "verbes": ["concevoir", "elaborer", "formuler", "produire"],
+      "description": "Assembler des elements pour produire une realization originale.",
+      "couleur": "#c77dff"
+    }
+  ],
+  "dimensions_du_savoir": [
+    {"id": "factuel", "nom": "Factuel", "description": "Elements de connaissance que l'eleve doit connaitre."},
+    {"id": "conceptuel", "nom": "Conceptuel", "description": "Relations entre les elements de connaissance."},
+    {"id": "procedural", "nom": "Procedural", "description": "Savoir-faire et methodes."},
+    {"id": "metacognitif", "nom": "Metacognitif", "description": "Connaissance de ses propres strategies d'apprentissage."}
+  ]
+}

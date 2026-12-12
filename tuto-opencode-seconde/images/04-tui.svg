@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Reproduction simplifiée de l'interface OpenCode dans un terminal</title>
+  <defs>
+    <filter id="s" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b2a44"/><stop offset="1" stop-color="#152136"/></linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="#e8eef7"/>
+  <g filter="url(#s)">
+    <rect x="40" y="40" width="1120" height="595" rx="18" fill="#0d1526"/>
+
+    <!-- barre de titre -->
+    <rect x="40" y="40" width="1120" height="48" rx="18" fill="url(#bar)"/>
+    <rect x="40" y="74" width="1120" height="14" fill="url(#bar)"/>
+    <circle cx="72" cy="64" r="8" fill="#fb7185"/><circle cx="98" cy="64" r="8" fill="#fbbf24"/><circle cx="124" cy="64" r="8" fill="#34d399"/>
+    <text x="600" y="70" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#94a3b8">opencode — Mon premier programme</text>
+
+    <!-- zone 1 : sessions -->
+    <rect x="40" y="88" width="248" height="547" fill="#101b2f"/>
+    <line x1="288" y1="88" x2="288" y2="635" stroke="#22304a" stroke-width="2"/>
+    <text x="62" y="124" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#7c8aa5">① SESSIONS</text>
+    <rect x="54" y="142" width="220" height="52" rx="10" fill="#1d3a63"/>
+    <rect x="54" y="142" width="5" height="52" rx="2" fill="#38bdf8"/>
+    <text x="72" y="166" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#e2e8f0">Quiz Python</text>
+    <text x="72" y="184" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#7dd3fc">en cours • à l'instant</text>
+    <text x="72" y="228" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#94a3b8">Convertisseur °C</text>
+    <text x="72" y="268" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#94a3b8">Exercice maths</text>
+    <text x="62" y="612" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#526179">Ctrl+X puis N : nouvelle session</text>
+
+    <!-- zone 3 : modèle / agent -->
+    <rect x="880" y="104" width="258" height="40" rx="10" fill="#14233b"/>
+    <text x="898" y="130" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">③ agent : </text>
+    <text x="968" y="130" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#34d399">build</text>
+    <rect x="1050" y="104" width="76" height="40" rx="10" fill="#14233b"/>
+    <text x="1088" y="130" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#7dd3fc">modèle ⌄</text>
+
+    <!-- zone 2 : conversation -->
+    <text x="318" y="130" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#7c8aa5">② CONVERSATION</text>
+
+    <rect x="310" y="148" width="540" height="60" rx="12" fill="#123055"/>
+    <text x="330" y="174" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">🧑 Toi</text>
+    <text x="330" y="195" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#e2e8f0">Crée un quiz Python avec 3 questions.</text>
+
+    <rect x="310" y="222" width="620" height="230" rx="12" fill="#151f36"/>
+    <text x="330" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#c4b5fd">🤖 OpenCode</text>
+    <text x="330" y="276" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#cbd5e1">D'accord ! Je crée le fichier quiz.py :</text>
+
+    <rect x="326" y="292" width="588" height="126" rx="8" fill="#0b1425"/>
+    <rect x="326" y="292" width="5" height="126" rx="2" fill="#38bdf8"/>
+    <g font-family="Consolas,'Courier New',monospace" font-size="14">
+      <text x="346" y="316" fill="#94a3b8"># Une question avec 3 réponses</text>
+      <text x="346" y="338" fill="#c084fc">questions</text><text x="421" y="338" fill="#e2e8f0"> = [</text>
+      <text x="366" y="360" fill="#86efac">"Quelle est la capitale du Japon ?"</text><text x="620" y="360" fill="#e2e8f0">,</text>
+      <text x="366" y="382" fill="#fbbf24">"Tokyo"</text><text x="420" y="382" fill="#e2e8f0">]</text>
+      <text x="346" y="404" fill="#6ee7b7">score = 0</text>
+    </g>
+
+    <text x="330" y="446" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">✔ Fichier créé : quiz.py</text>
+
+    <!-- zone 4 : saisie -->
+    <rect x="310" y="540" width="828" height="66" rx="12" fill="#0b1c38" stroke="#3b82f6" stroke-width="2"/>
+    <text x="330" y="566" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#38bdf8">④ TA SAISIE</text>
+    <text x="330" y="592" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#e2e8f0">&gt; Demande une explication de ce code…</text>
+    <rect x="700" y="576" width="10" height="19" fill="#7dd3fc"/>
+    <text x="1080" y="592" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#7c8aa5">Entrée ↵</text>
+  </g>
+
+  <text x="600" y="660" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#64748b">Reproduction simplifiée de l'interface — les couleurs dépendent du thème choisi.</text>
+</svg>

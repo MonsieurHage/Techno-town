@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "titre": "Referentiel de competences professionnelles des metiers du professorat et de l'education",
+  "source": "Arrete du 1-7-2013 (BO n°30 du 25 juillet 2013, NOR MENE1315928A), complete par l'arrete du 1-3-2016 (NOR MENE1604101A). Page officielle mise a jour en fevrier 2025.",
+  "source_url": "https://devenirenseignant.gouv.fr/le-referentiel-de-competences-des-metiers-du-professorat-et-de-l-education-475",
+  "domaines": [
+    {
+      "id": "service_public",
+      "nom": "Acteurs du service public d'education",
+      "competences": [
+        {"id": "C1", "libelle": "Faire partager les valeurs de la Republique"},
+        {"id": "C2", "libelle": "Inscrire son action dans le cadre des principes fondamentaux du systeme educatif et du cadre regulatorie"}
+      ]
+    },
+    {
+      "id": "pedagogues",
+      "nom": "Pedagogues et educateurs au service de la reussite de tous les eleves",
+      "competences": [
+        {"id": "C3", "libelle": "Connaitre les eleves et les processus d'apprentissage"},
+        {"id": "C4", "libelle": "Prendre en compte la diversite des eleves"},
+        {"id": "C5", "libelle": "Accompagner les eleves dans leur parcours de formation"},
+        {"id": "C6", "libelle": "Agir en educateur responsable et selon des principes ethiques"},
+        {"id": "C7", "libelle": "Maitriser la langue francaise a des fins de communication"},
+        {"id": "C8", "libelle": "Utiliser une langue vivante etrangere dans les situations exigees par son metier"},
+        {"id": "C9", "libelle": "Integrer les elements de la culture numerique necessaires a l'exercice de son metier"}
+      ]
+    },
+    {
+      "id": "communaute",
+      "nom": "Acteurs de la communaute educative",
+      "competences": [
+        {"id": "C10", "libelle": "Cooperer au sein d'une equipe"},
+        {"id": "C11", "libelle": "Contribuer a l'action de la communaute educative"},
+        {"id": "C12", "libelle": "Cooperer avec les parents d'eleves"},
+        {"id": "C13", "libelle": "Cooperer avec les partenaires de l'ecole"},
+        {"id": "C14", "libelle": "S'engager dans une demarche individuelle et collective de developpement professionnel"}
+      ]
+    },
+    {
+      "id": "professeurs",
+      "nom": "Competences propres aux professeurs",
+      "competences": [
+        {"id": "P1", "libelle": "Maitriser les savoirs disciplinaires et leur didactique"},
+        {"id": "P2", "libelle": "Maitriser la langue francaise dans le cadre de son enseignement"},
+        {"id": "P3", "libelle": "Construire, mettre en oeuvre et animer des situations d'enseignement et d'apprentissage prenant en compte la diversite des eleves"},
+        {"id": "P4", "libelle": "Organiser et assurer un mode de fonctionnement du groupe favorisant l'apprentissage et la socialisation des eleves"},
+        {"id": "P5", "libelle": "Evaluer les progres et les acquisitions des eleves", "cle": true}
+      ]
+    }
+  ],
+  "competences_clefs": ["P5", "P3", "C3", "C4", "C14"]
+}

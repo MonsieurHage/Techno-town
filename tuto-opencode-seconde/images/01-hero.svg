@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Un élève et son assistant OpenCode</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1d33"/><stop offset="1" stop-color="#0a1223"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173a5e"/><stop offset="1" stop-color="#0e233d"/>
+    </linearGradient>
+    <linearGradient id="robot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+
+  <!-- luci du fond -->
+  <rect x="70" y="60" width="270" height="190" rx="18" fill="#152944" stroke="#26405f" stroke-width="3"/>
+  <line x1="205" y1="60" x2="205" y2="250" stroke="#26405f" stroke-width="3"/>
+  <line x1="70" y1="155" x2="340" y2="155" stroke="#26405f" stroke-width="3"/>
+  <circle cx="120" cy="105" r="14" fill="#fbbf24" opacity=".75"/>
+  <circle cx="272" cy="205" r="10" fill="#38bdf8" opacity=".5"/>
+
+  <!-- poster -->
+  <g transform="translate(990,70)">
+    <rect width="140" height="170" rx="12" fill="#1b3350" stroke="#2d4c6d" stroke-width="3"/>
+    <path d="M30 120 L58 78 L80 100 L108 52" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="108" cy="52" r="9" fill="#fbbf24"/>
+    <rect x="30" y="136" width="80" height="8" rx="4" fill="#38bdf8" opacity=".6"/>
+  </g>
+
+  <!-- halo derrière le robot -->
+  <ellipse cx="800" cy="250" rx="190" ry="170" fill="url(#glow)" filter="url(#blur)"/>
+
+  <!-- plante -->
+  <g transform="translate(1035,410)">
+    <path d="M40 90 C0 55 5 10 25 0 C45 18 50 55 40 90Z" fill="#159a72"/>
+    <path d="M45 90 C85 60 95 20 80 5 C58 20 45 55 45 90Z" fill="#34d399"/>
+    <path d="M42 90 C42 45 45 20 52 8 C60 28 58 60 42 90Z" fill="#0e7d5e"/>
+    <path d="M18 88 h55 l-9 78 h-37Z" fill="#f59e0b"/>
+    <rect x="14" y="80" width="63" height="16" rx="8" fill="#fbbf24"/>
+  </g>
+
+  <!-- élève -->
+  <g filter="url(#shadow)">
+    <path d="M330 500 C330 410 365 372 430 372 C495 372 530 410 530 500Z" fill="#6366f1"/>
+    <path d="M352 500 C352 432 380 398 430 398 C480 398 508 432 508 500Z" fill="#818cf8"/>
+    <rect x="382" y="292" width="96" height="88" rx="44" fill="#f4c19e"/>
+    <path d="M380 330 C368 285 392 268 430 268 C468 268 492 285 480 330 C470 306 458 300 430 300 C402 300 390 306 380 330Z" fill="#243047"/>
+    <circle cx="410" cy="330" r="5" fill="#243047"/>
+    <circle cx="450" cy="330" r="5" fill="#243047"/>
+    <path d="M414 356 Q430 368 446 356" fill="none" stroke="#a9604a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- bureau -->
+  <rect x="120" y="500" width="1000" height="26" rx="13" fill="#294264"/>
+  <rect x="170" y="526" width="24" height="120" rx="8" fill="#1b2f4c"/>
+  <rect x="1046" y="526" width="24" height="120" rx="8" fill="#1b2f4c"/>
+
+  <!-- ordinateur portable -->
+  <g filter="url(#shadow)">
+    <rect x="565" y="288" width="370" height="205" rx="16" fill="#233b5c"/>
+    <rect x="578" y="301" width="344" height="178" rx="9" fill="url(#screen)"/>
+    <g fill="#7dd3fc" opacity=".9">
+      <rect x="602" y="330" width="86" height="9" rx="4"/>
+      <rect x="698" y="330" width="42" height="9" rx="4" opacity=".6"/>
+      <rect x="618" y="356" width="130" height="9" rx="4" fill="#fbbf24" opacity=".85"/>
+      <rect x="618" y="382" width="96" height="9" rx="4" fill="#34d399" opacity=".85"/>
+      <rect x="602" y="408" width="160" height="9" rx="4" opacity=".5"/>
+      <rect x="602" y="434" width="72" height="9" rx="4" opacity=".5"/>
+    </g>
+    <path d="M540 493 H960 L1000 524 H500Z" fill="#93a8c4"/>
+    <path d="M556 497 H944 L966 514 H534Z" fill="#c6d4e8"/>
+    <rect x="690" y="503" width="120" height="7" rx="3.5" fill="#7a8ea9"/>
+  </g>
+
+  <!-- bras et mains sur le clavier -->
+  <path d="M470 430 C520 450 540 490 590 505" fill="none" stroke="#818cf8" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="598" cy="507" r="19" fill="#f4c19e"/>
+
+  <!-- robot assistant -->
+  <g transform="translate(750,150)" filter="url(#shadow)">
+    <line x1="92" y1="8" x2="92" y2="-28" stroke="#7dd3fc" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="92" cy="-34" r="12" fill="#fbbf24"/>
+    <rect x="12" y="10" width="160" height="126" rx="34" fill="url(#robot)"/>
+    <rect x="28" y="26" width="128" height="92" rx="26" fill="#0f2742"/>
+    <circle cx="65" cy="62" r="12" fill="#7dd3fc"/>
+    <circle cx="119" cy="62" r="12" fill="#7dd3fc"/>
+    <path d="M65 92 Q92 112 119 92" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round"/>
+    <rect x="2" y="66" width="18" height="40" rx="9" fill="#38bdf8"/>
+    <path d="M170 78 C205 68 214 40 206 22" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="206" cy="20" r="16" fill="#7dd3fc"/>
+    <rect x="44" y="136" width="96" height="18" rx="9" fill="#0284c7"/>
+  </g>
+
+  <!-- étincelles -->
+  <g fill="#fbbf24">
+    <path d="M640 150 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7Z"/>
+    <path d="M1010 300 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5Z" opacity=".8"/>
+  </g>
+  <circle cx="690" cy="230" r="6" fill="#34d399"/>
+  <circle cx="1000" cy="180" r="5" fill="#38bdf8"/>
+</svg>
