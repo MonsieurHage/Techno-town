@@ -49,3 +49,9 @@ unity/UserSettings/
 # WebGL builds output (if placed under web/)
 web/Build/
 web/TemplateData/
+
+# Local temp assets downloads
+_tmp_assets/
+
+techno-town/
+
