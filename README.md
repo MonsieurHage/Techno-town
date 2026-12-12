@@ -1,29 +1,29 @@
 # Ville Techno (prototype)
 
-Jeu pédagogique **Technologie cycle 4** : construction d’une ville en 3D (Unity WebGL, cible web responsive), RPG marqué (ingénieur·e en ville), comptes + backend, répétition espacée.
+Jeu pédagogique **Technologie cycle 4** : construction d’une ville en **3D (Unity WebGL)**, web **responsive** (PC/tablette/téléphone), **RPG marqué** (rôle **ingénieur·e**), **comptes + backend**, **répétition espacée**.
 
-## Contenu du repo (initial)
-- `docs/GAME_DESIGN.md` — conception (rôle, boucles, règles combat/dialogue/inventaire, progression, MVP)
-- `docs/ARCHITECTURE.md` — architecture client Unity WebGL + backend
-- `backend/` — API Node.js/TypeScript (squelette) + migrations SQL MVP
-- `unity/` — dossier prévu pour le projet Unity (à créer/importer dans Unity Editor)
+> Ce dépôt contient aussi d’autres projets historiques du workspace ; le périmètre **Ville Techno** est décrit ci-dessous.
+
+## Périmètre Ville Techno
+- `docs/GAME_DESIGN.md` — conception (boucles, règles, progression 5e→3e, MVP)
+- `docs/ARCHITECTURE.md` — architecture Unity WebGL + API + données
+- `backend/` — API Node.js/TypeScript (squelette) + `migrations/001_init.sql`
+- `unity/` — dossier prévu pour le projet Unity (à initialiser dans Unity Editor)
 
 ## Démarrage backend (dev)
 ```bash
 cd backend
 npm install
-cp .env.example .env  # à créer
+# créer backend/.env (voir backend/README.md)
 npm run dev
 ```
 
-Voir `backend/README.md` et `backend/migrations/001_init.sql`.
+## Prochaines étapes
+1. Créer le projet Unity dans `unity/` (LTS), build **WebGL**, scènes MVP.
+2. Implémenter l’API (auth, save, learning events) selon `docs/ARCHITECTURE.md`.
+3. Brancher client ↔ API + options graphiques + contrôles responsive.
 
-## Prochaines étapes suggérées
-1. Initialiser un projet **Unity** dans `unity/` (version LTS recommandée), configurer build **WebGL**, scènes MVP (menu, quartier).
-2. Implémenter API (auth, save, learning-events) selon `docs/ARCHITECTURE.md`.
-3. Brancher client Unity ↔ API (auth + sauvegarde + logs).
-
-## Notes
-- Cibles égales PC/tablette/téléphone (responsive) avec **options graphiques**.
-- Pas de combat violent : défis/systèmes pédagogiques.
-- BO confirmé (cycle 4) ; contenu 3e à aligner selon calendrier éduscol.
+## Repères
+- Choix du niveau à l’entrée (**5e/4e/3e**), progression vers fin de **3e**.
+- **Pas de combat violent** : défis/systèmes pédagogiques, dialogues, **inventaire léger**.
+- BO cycle 4 confirmé (calendrier 3e à suivre selon éduscol).
